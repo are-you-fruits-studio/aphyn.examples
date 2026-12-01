@@ -12,7 +12,7 @@ const AMBIENT_LIGHT: f32 = 0.075;
 
 const HINT: &str = "SPACE / ENTER: explode     TAB / R: reset     1-9: cube level";
 
-pub fn spawn_camera(mut data: WorldDataMut) {
+pub fn spawn_camera(mut data: WorldDataBuilderMut) {
     let mut ec = data.entities_mut();
     let camera = ec.create_entity();
     ec.set_components(

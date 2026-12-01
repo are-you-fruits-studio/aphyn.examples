@@ -33,7 +33,12 @@ pub struct LoopSeamResource {
     previous_loop: Vec<Vec3<f32>>,
 }
 
-pub fn register(mut data: WorldDataMut, _behavior: WorldBehaviorBuilderMut, render: &mut RenderFeatureRegistry, dir: PathBuf) {
+pub fn register(
+    mut data: WorldDataBuilderMut,
+    _behavior: WorldBehaviorBuilderMut,
+    render: &mut RenderFeatureRegistry,
+    dir: PathBuf,
+) {
     std::fs::create_dir_all(&dir).expect("cannot create the capture directory");
     data.resources_mut().insert(LoopSeamResource::default());
 
@@ -82,7 +87,13 @@ struct CaptureFeature {
 }
 
 impl RenderFeature for CaptureFeature {
-    fn add_passes(&mut self, world: WorldDataMut, _thread_pool: ThreadPoolAccess, passes: &mut RenderPassWriter<Self>) {
+    fn add_passes(
+        &mut self,
+        world: WorldDataMut,
+        _imm: ImmutableResourcesHolderRef,
+        _thread_pool: ThreadPoolAccess,
+        passes: &mut RenderPassWriter<Self>,
+    ) {
         let Some(time) = world.resources().get::<TimeResource>() else {
             return;
         };

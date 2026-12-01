@@ -41,7 +41,7 @@ fn cell_center(column: usize, row: usize) -> Vec3<f32> {
     )
 }
 
-pub fn spawn_camera(data: WorldDataMut) {
+pub fn spawn_camera(data: WorldDataBuilderMut) {
     let mut ec = data.into_entities_mut();
 
     let camera = ec.create_entity();

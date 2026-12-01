@@ -89,7 +89,13 @@ struct ClearColorResource([f32; 4]);
 struct ClearFeature;
 
 impl RenderFeature for ClearFeature {
-    fn add_passes(&mut self, _world: WorldDataMut, _thread_pool: ThreadPoolAccess, passes: &mut RenderPassWriter<Self>) {
+    fn add_passes(
+        &mut self,
+        _world: WorldDataMut,
+        _imm: ImmutableResourcesHolderRef,
+        _thread_pool: ThreadPoolAccess,
+        passes: &mut RenderPassWriter<Self>,
+    ) {
         passes.add(RENDER_ORDER_PREPARE, |_, ctx| clear_window(ctx));
     }
 }

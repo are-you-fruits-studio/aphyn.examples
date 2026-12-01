@@ -53,7 +53,7 @@ pub struct LightMotion {
     phase: Vec3<f32>,
 }
 
-pub fn spawn_camera(mut world: WorldDataMut) {
+pub fn spawn_camera(mut world: WorldDataBuilderMut) {
     let position = Vec3::new(0.0, 32.0, -68.0);
     let target = Vec3::new(0.0, 0.0, -4.0);
 
