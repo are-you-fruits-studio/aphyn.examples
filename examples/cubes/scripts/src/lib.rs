@@ -25,6 +25,8 @@ pub fn init_app(ctx: AppInitCtx) {
     let mut start = start.get_mut(Schedule::Start);
     start.insert_system(spawn_cubes);
     start.order_group(SYSTEM_GROUP_RENDER).before_system(spawn_cubes);
+    start.insert_system(use_black_sky);
+    start.order_group(SYSTEM_GROUP_RENDER).before_system(use_black_sky);
 
     let mut update = behavior.as_mut();
     let mut update = update.get_mut(Schedule::Update);
@@ -32,6 +34,35 @@ pub fn init_app(ctx: AppInitCtx) {
     update.insert_system(rotate_cubes);
 
     spawn_camera(data.as_mut());
+}
+
+// aphyn does not clear the frame, so a sky shader has to redraw every pixel the scene leaves empty;
+// without one, anything that moves leaves a trail. This one is plain black.
+const BLACK_SKY_WGSL: &str = r#"
+@vertex
+fn vs_main(@builtin(vertex_index) i: u32) -> @builtin(position) vec4<f32> {
+    let p = vec2<f32>(f32((i << 1u) & 2u), f32(i & 2u));
+    return vec4<f32>(p * 2.0 - 1.0, 0.0, 1.0);
+}
+
+@fragment
+fn fs_main() -> @location(0) vec4<f32> {
+    return vec4<f32>(0.0, 0.0, 0.0, 1.0);
+}
+"#;
+
+fn use_black_sky(
+    render_api: Res<RenderApiResource>,
+    mut skybox: ResMut<SkyboxResource>,
+    mut shaders: ResMut<AssetStorageResource<Shader>>,
+) {
+    let desc = GpuShaderDesc {
+        blend: GpuBlendState::REPLACE,
+        depth_write: false,
+        ..Default::default()
+    };
+    let shader = render_api.create_shader("black sky", BLACK_SKY_WGSL, desc, None).unwrap();
+    skybox.shader = shaders.insert(shader);
 }
 
 #[derive(Component)]
@@ -71,7 +102,7 @@ fn spawn_cubes(mut world: WorldDataMut) {
         create_material_from_template_key(world.as_ref().resources(), BUILTIN_TEMPLATE_OPAQUE_UNLIT, MaterialData::new()).unwrap();
 
     let (vertices, indices) = cube_mesh(0.2);
-    let mesh = render_api.create_mesh(&vertices, &indices, None);
+    let mesh = render_api.create_mesh(MeshBatchingMode::Cpu, &vertices, &indices, None);
 
     let material = world
         .as_mut()
@@ -104,11 +135,11 @@ fn spawn_cubes(mut world: WorldDataMut) {
                     material: material.clone(),
                 },
                 LocalTransform::IDENTITY,
-                ChildComponent { parent },
                 RotatingCube,
                 MovingCube,
             ),
         );
+        set_parent(ec.as_mut(), cube, parent);
     }
 }
 

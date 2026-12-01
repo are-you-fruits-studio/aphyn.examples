@@ -48,6 +48,8 @@ pub fn init_app(ctx: AppInitCtx) {
     // the meshes and materials need the render module, the HUD font comes from the UI module
     start.order_group(SYSTEM_GROUP_RENDER).before_system(scene::setup_scene);
     start.order_group(SYSTEM_GROUP_UI).before_system(scene::setup_scene);
+    start.insert_system(use_gradient_sky);
+    start.order_group(SYSTEM_GROUP_RENDER).before_system(use_gradient_sky);
 
     let mut update = behavior.as_mut();
     let mut update = update.get_mut(Schedule::Update);
@@ -70,4 +72,10 @@ pub fn init_app(ctx: AppInitCtx) {
     update.order_system(rebuild::write_cube_count).before_group(SYSTEM_GROUP_UI);
 
     scene::spawn_camera(data.as_mut());
+}
+
+// aphyn does not clear the frame, so the built-in gradient sky redraws every pixel the scene leaves empty;
+// without a sky, anything that moves leaves a trail
+fn use_gradient_sky(mut skybox: ResMut<SkyboxResource>, shaders: Res<AssetStorageResource<Shader>>) {
+    skybox.shader = shaders.get_registered(BUILTIN_SHADER_SKYBOX_GRADIENT).unwrap().clone();
 }

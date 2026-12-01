@@ -20,7 +20,7 @@ fn vs_main(vertex: VertexAttributes, instance_raw: InstanceRawAttributes) -> Ver
     let instance = map_instance_data(instance_raw);
     var out: VertexOutput;
 
-    let position_world = instance.local_to_world * vec4<f32>(vertex.position, 1.0);
+    let position_world = vec4<f32>(instance.local_to_world * vec4<f32>(vertex.position, 1.0), 1.0);
 
     out.position_clip = global_data.matrix_world_to_clip * position_world;
     out.color = vertex.color * material_data.color;

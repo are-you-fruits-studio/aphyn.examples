@@ -1,3 +1,5 @@
+use std::f32::consts::TAU;
+
 use aphyn::*;
 
 use crate::mesh;
@@ -113,7 +115,7 @@ pub fn setup_scene(mut world: WorldDataMut) {
                         scale * 0.5,
                         rand_range(i, 3, -AREA_HALF, AREA_HALF),
                     ),
-                    rotation: Quat::rotation_axis_angle(random_axis(i, 4), rand_range(i, 7, 0.0, 6.28) as f64),
+                    rotation: Quat::rotation_axis_angle(random_axis(i, 4), rand_range(i, 7, 0.0, TAU) as f64),
                     scale: Vec3::splat(scale),
                 },
                 MeshComponent {
@@ -191,7 +193,7 @@ fn spawn_lights(world: &mut WorldDataMut) {
                         rand_range(i, 15, 0.3, 0.8),
                         rand_range(i, 16, 0.1, 0.4),
                     ),
-                    phase: Vec3::new(rand(i, 17) * 6.28, rand(i, 18) * 6.28, rand(i, 19) * 6.28),
+                    phase: Vec3::new(rand(i, 17) * TAU, rand(i, 18) * TAU, rand(i, 19) * TAU),
                 },
             ),
         );

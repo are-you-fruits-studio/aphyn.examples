@@ -73,7 +73,7 @@ pub fn upload(world: &mut WorldDataMut, (vertices, indices): (Vec<StandardVertex
         .resources()
         .get::<RenderApiResource>()
         .unwrap()
-        .create_mesh(&vertices, &indices, None);
+        .create_mesh(MeshBatchingMode::Cpu, &vertices, &indices, None);
     world
         .resources_mut()
         .get_mut::<AssetStorageResource<StandardMesh>>()

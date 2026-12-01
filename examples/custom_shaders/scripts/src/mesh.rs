@@ -73,12 +73,13 @@ fn grid_indices(columns: u32, rows: u32) -> Vec<u32> {
 }
 
 pub fn upload(world: &mut WorldDataMut, (vertices, indices): MeshData) -> AssetHandle<StandardMesh> {
-    let mesh = world
-        .as_ref()
-        .resources()
-        .get::<RenderApiResource>()
-        .unwrap()
-        .create_mesh(&vertices, &indices, None);
+    let mesh =
+        world
+            .as_ref()
+            .resources()
+            .get::<RenderApiResource>()
+            .unwrap()
+            .create_mesh(MeshBatchingMode::Cpu, &vertices, &indices, None);
 
     world
         .as_mut()

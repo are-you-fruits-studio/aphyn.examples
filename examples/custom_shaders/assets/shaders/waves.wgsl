@@ -36,7 +36,7 @@ fn vs_main(vertex: VertexAttributes, instance_raw: InstanceRawAttributes) -> Ver
     let slope_z = AMPLITUDE * FREQUENCY_Z * cos(wave_z);
 
     let position_local = vec4<f32>(vertex.position.x, height, vertex.position.z, 1.0);
-    let position_world = instance.local_to_world * position_local;
+    let position_world = vec4<f32>(instance.local_to_world * position_local, 1.0);
 
     out.position_clip = global_data.matrix_world_to_clip * position_world;
     out.normal_world = (instance.local_to_world * vec4<f32>(-slope_x, 1.0, -slope_z, 0.0)).xyz;

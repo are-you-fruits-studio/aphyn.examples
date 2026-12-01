@@ -34,6 +34,8 @@ pub fn init_app(ctx: AppInitCtx) {
     // the materials need the render module, the font comes from the UI module
     start.order_group(SYSTEM_GROUP_RENDER).before_system(spawn_ui);
     start.order_group(SYSTEM_GROUP_UI).before_system(spawn_ui);
+    start.insert_system(use_black_sky);
+    start.order_group(SYSTEM_GROUP_RENDER).before_system(use_black_sky);
 
     let mut update = behavior.as_mut();
     let mut update = update.get_mut(Schedule::Update);
@@ -59,6 +61,35 @@ pub fn init_app(ctx: AppInitCtx) {
             }),
         ),
     );
+}
+
+// aphyn does not clear the frame, so a sky shader has to redraw every pixel the scene leaves empty;
+// without one, anything that moves leaves a trail. This one is plain black.
+const BLACK_SKY_WGSL: &str = r#"
+@vertex
+fn vs_main(@builtin(vertex_index) i: u32) -> @builtin(position) vec4<f32> {
+    let p = vec2<f32>(f32((i << 1u) & 2u), f32(i & 2u));
+    return vec4<f32>(p * 2.0 - 1.0, 0.0, 1.0);
+}
+
+@fragment
+fn fs_main() -> @location(0) vec4<f32> {
+    return vec4<f32>(0.0, 0.0, 0.0, 1.0);
+}
+"#;
+
+fn use_black_sky(
+    render_api: Res<RenderApiResource>,
+    mut skybox: ResMut<SkyboxResource>,
+    mut shaders: ResMut<AssetStorageResource<Shader>>,
+) {
+    let desc = GpuShaderDesc {
+        blend: GpuBlendState::REPLACE,
+        depth_write: false,
+        ..Default::default()
+    };
+    let shader = render_api.create_shader("black sky", BLACK_SKY_WGSL, desc, None).unwrap();
+    skybox.shader = shaders.insert(shader);
 }
 
 #[derive(Component, Default)]
@@ -111,14 +142,8 @@ fn spawn_ui(mut world: WorldDataMut) {
             ..Default::default()
         },
     );
-    ec.set_components(
-        panel,
-        (
-            ImageComponent::default(),
-            ChildrenRectMaskComponent,
-            ChildComponent { parent: container },
-        ),
-    );
+    ec.set_components(panel, (ImageComponent::default(), ChildrenRectMaskComponent));
+    set_parent(ec.as_mut(), panel, container);
     let grey_box = spawn_rect(
         &mut ec,
         &white,
@@ -131,14 +156,12 @@ fn spawn_ui(mut world: WorldDataMut) {
     );
     ec.set_components(
         grey_box,
-        (
-            ImageComponent {
-                color: srgb_to_linear(Vec4::splat(0.6)),
-                ..Default::default()
-            },
-            ChildComponent { parent: panel },
-        ),
+        (ImageComponent {
+            color: srgb_to_linear(Vec4::splat(0.6)),
+            ..Default::default()
+        },),
     );
+    set_parent(ec.as_mut(), grey_box, panel);
     let label = spawn_rect(
         &mut ec,
         &text,
@@ -149,22 +172,20 @@ fn spawn_ui(mut world: WorldDataMut) {
     );
     ec.set_components(
         label,
-        (
-            TextComponent {
-                font,
-                // small enough to read inside the 200 px panel, which still clips the first letter
-                font_size: UiVal::px(16.0),
-                text: "Hello from Aphyn".into(),
-                horizontal_align: HorizontalAlign::Middle,
-                vertical_align: VerticalAlign::Bottom,
-                // UI space is y-down
-                is_y_inverted: true,
-                horizontal_spacing: UiVal::px(0.0),
-                color: Vec4::new(1.0, 0.0, 1.0, 1.0),
-            },
-            ChildComponent { parent: grey_box },
-        ),
+        (TextComponent {
+            font,
+            // small enough to read inside the 200 px panel, which still clips the first letter
+            font_size: UiVal::px(16.0),
+            text: "Hello from Aphyn".into(),
+            horizontal_align: HorizontalAlign::Middle,
+            vertical_align: VerticalAlign::Bottom,
+            // UI space is y-down
+            is_y_inverted: true,
+            horizontal_spacing: UiVal::px(0.0),
+            color: Vec4::new(1.0, 0.0, 1.0, 1.0),
+        },),
     );
+    set_parent(ec.as_mut(), label, grey_box);
 
     // A white column in the top-left corner, sized by its children, stacking three squares.
     let column = spawn_rect(
@@ -258,20 +279,11 @@ fn spawn_rect(ec: &mut EntitiesHolderMut, material: &AssetHandle<Material>, rect
     entity
 }
 
-// A child's `ChildComponent` is enough to parent it: the engine fills the parent's `ParentComponent`
-// from those links, but in query order. `RectChildAlignComponent` stacks the children in list order,
-// so the column lists them itself; the engine keeps that order and only appends missing children.
+// `set_parent` appends each child to the parent's `ParentComponent` list, and
+// `RectChildAlignComponent` stacks the children in that list order.
 fn link(ec: &mut EntitiesHolderMut, parent: EntityId, children: &[EntityId]) {
-    ec.add_component(
-        parent,
-        ParentComponent {
-            children: children.to_vec().into(),
-        },
-    )
-    .ok()
-    .unwrap();
     for &child in children {
-        ec.add_component(child, ChildComponent { parent }).ok().unwrap();
+        set_parent(ec.as_mut(), child, parent);
     }
 }
 

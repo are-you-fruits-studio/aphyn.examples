@@ -37,7 +37,10 @@ pub fn init_app(ctx: AppInitCtx) {
     let AppInitCtx { mut behavior, .. } = ctx;
 
     let mut start = behavior.as_mut();
-    start.get_mut(Schedule::Start).insert_system(setup_scene);
+    let mut start = start.get_mut(Schedule::Start);
+    start.insert_system(setup_scene);
+    start.insert_system(use_black_sky);
+    start.order_group(SYSTEM_GROUP_RENDER).before_system(use_black_sky);
 
     let mut fixed = behavior.as_mut();
     let mut fixed = fixed.get_mut(Schedule::FixedUpdate);
@@ -54,6 +57,35 @@ pub fn init_app(ctx: AppInitCtx) {
     update.order_group(SYSTEM_GROUP_TRANSFORM).before_system(drag_bodies);
     update.order_system(drag_bodies).before_system(draw_colliders);
     update.order_system(draw_colliders).before_group(SYSTEM_GROUP_RENDER);
+}
+
+// aphyn does not clear the frame, so a sky shader has to redraw every pixel the scene leaves empty;
+// without one, anything that moves leaves a trail. This one is plain black.
+const BLACK_SKY_WGSL: &str = r#"
+@vertex
+fn vs_main(@builtin(vertex_index) i: u32) -> @builtin(position) vec4<f32> {
+    let p = vec2<f32>(f32((i << 1u) & 2u), f32(i & 2u));
+    return vec4<f32>(p * 2.0 - 1.0, 0.0, 1.0);
+}
+
+@fragment
+fn fs_main() -> @location(0) vec4<f32> {
+    return vec4<f32>(0.0, 0.0, 0.0, 1.0);
+}
+"#;
+
+fn use_black_sky(
+    render_api: Res<RenderApiResource>,
+    mut skybox: ResMut<SkyboxResource>,
+    mut shaders: ResMut<AssetStorageResource<Shader>>,
+) {
+    let desc = GpuShaderDesc {
+        blend: GpuBlendState::REPLACE,
+        depth_write: false,
+        ..Default::default()
+    };
+    let shader = render_api.create_shader("black sky", BLACK_SKY_WGSL, desc, None).unwrap();
+    skybox.shader = shaders.insert(shader);
 }
 
 #[derive(Resource)]
@@ -186,10 +218,8 @@ fn setup_scene(mut world: WorldDataMut) {
             position: offset,
             ..LocalTransform::IDENTITY
         };
-        ec.set_components(
-            part,
-            (transform, ChildComponent { parent: dumbbell }, ColliderComponent::new(shape)),
-        );
+        ec.set_components(part, (transform, ColliderComponent::new(shape)));
+        set_parent(ec.as_mut(), part, dumbbell);
     }
 
     // kinematic spinning paddle
@@ -290,17 +320,13 @@ fn draw_colliders(
             (None, None) if collider.layer == LAYER_GLASS => Vec4::new(0.6, 0.9, 1.0, 1.0),
             (None, None) => Vec4::new(0.5, 0.5, 0.5, 1.0),
         };
-        let matrix = transform.scale_rotation.into_4x4_with_offset(transform.position);
+        let matrix = transform.scale_rotation.into_4x3_with_offset(transform.position);
 
         match &collider.shape {
             ColliderShape::Primitive(shape) => draw_shape(lines, color, shape.apply_matrix_lossy(matrix)),
             ColliderShape::Mesh(mesh) => {
                 for tri in mesh.triangles() {
-                    draw_shape(
-                        lines,
-                        color,
-                        CollisionShape::Triangle(tri.map(|p| matrix.mul_with_projection(p))),
-                    );
+                    draw_shape(lines, color, CollisionShape::Triangle(tri.map(|p| matrix.transform_point(p))));
                 }
             }
         }
@@ -363,7 +389,7 @@ fn draw_shape(lines: &mut FfiVec<GizmoLine>, color: Vec4<f32>, shape: CollisionS
     }
 }
 
-fn draw_box(line: &mut impl FnMut(Vec3<f32>, Vec3<f32>), center: Vec3<f32>, extents: Vec3<f32>, rotation: Mat3<f32>) {
+fn draw_box(line: &mut impl FnMut(Vec3<f32>, Vec3<f32>), center: Vec3<f32>, extents: Vec3<f32>, rotation: Mat3x3<f32>) {
     // corner i is on the +x, +y, +z side when bit 1, 2, 4 of i is set
     let local = CollisionAabb {
         center: Vec3::splat(0.0),

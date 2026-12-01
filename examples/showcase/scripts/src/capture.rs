@@ -141,6 +141,7 @@ impl CaptureFeature {
 
         core.draw(
             &GpuRenderPass {
+                label: Some("showcase capture"),
                 shader,
                 target: Some(GpuRenderPassTarget {
                     view: texture,

@@ -195,7 +195,7 @@ fn parity_materials(world: &mut WorldDataMut) -> (AssetHandle<Material>, AssetHa
         let template = res
             .get_mut::<AssetStorageResource<MaterialTemplate>>()
             .unwrap()
-            .insert(standard_material_template(shader, false, shadow_caster));
+            .insert(standard_material_template(shader, false, shadow_caster, None));
 
         let render_api = res.get::<RenderApiResource>().unwrap();
         let templates = res.get::<AssetStorageResource<MaterialTemplate>>().unwrap();
