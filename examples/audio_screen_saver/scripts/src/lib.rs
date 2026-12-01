@@ -71,7 +71,7 @@ fn use_black_sky(
     skybox.shader = shaders.insert(shader);
 }
 
-fn spawn_camera(data: WorldDataMut) {
+fn spawn_camera(data: WorldDataBuilderMut) {
     let mut ec = data.into_entities_mut();
 
     let camera = ec.create_entity();

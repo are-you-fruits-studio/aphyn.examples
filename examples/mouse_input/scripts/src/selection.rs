@@ -61,7 +61,7 @@ pub(crate) struct DragState {
     dragging: bool,
 }
 
-pub fn add_to(mut data: WorldDataMut, mut behavior: WorldBehaviorBuilderMut) {
+pub fn add_to(mut data: WorldDataBuilderMut, mut behavior: WorldBehaviorBuilderMut) {
     let mut resources = data.resources_mut();
     resources.insert(Squares {
         items: SQUARE_CENTERS
