@@ -100,7 +100,7 @@ fn clear_window(ctx: &mut RenderPassCtx) {
         resources.get::<CurrentRenderingResource>(),
         resources.get::<ClearColorResource>(),
     ) {
-        clear_color_target(ctx.render_api, &current.target, clear.0);
+        clear_color_target(ctx.render_api, Some("clear color"), &current.target, clear.0);
     }
 }
 

@@ -36,6 +36,8 @@ pub fn init_app(ctx: AppInitCtx) {
     let mut start = start.get_mut(Schedule::Start);
     start.insert_system(spawn_boids);
     start.order_group(SYSTEM_GROUP_RENDER).before_system(spawn_boids);
+    start.insert_system(use_black_sky);
+    start.order_group(SYSTEM_GROUP_RENDER).before_system(use_black_sky);
 
     let mut fixed = behavior.as_mut();
     let mut fixed = fixed.get_mut(Schedule::FixedUpdate);
@@ -55,6 +57,35 @@ pub fn init_app(ctx: AppInitCtx) {
     fixed.order_system(apply_damping).before_system(apply_velocity);
     fixed.order_system(apply_velocity).before_system(rotate_boids_by_velocity);
     fixed.order_system(rotate_boids_by_velocity).before_system(restrict_boids);
+}
+
+// aphyn does not clear the frame, so a sky shader has to redraw every pixel the scene leaves empty;
+// without one, anything that moves leaves a trail. This one is plain black.
+const BLACK_SKY_WGSL: &str = r#"
+@vertex
+fn vs_main(@builtin(vertex_index) i: u32) -> @builtin(position) vec4<f32> {
+    let p = vec2<f32>(f32((i << 1u) & 2u), f32(i & 2u));
+    return vec4<f32>(p * 2.0 - 1.0, 0.0, 1.0);
+}
+
+@fragment
+fn fs_main() -> @location(0) vec4<f32> {
+    return vec4<f32>(0.0, 0.0, 0.0, 1.0);
+}
+"#;
+
+fn use_black_sky(
+    render_api: Res<RenderApiResource>,
+    mut skybox: ResMut<SkyboxResource>,
+    mut shaders: ResMut<AssetStorageResource<Shader>>,
+) {
+    let desc = GpuShaderDesc {
+        blend: GpuBlendState::REPLACE,
+        depth_write: false,
+        ..Default::default()
+    };
+    let shader = render_api.create_shader("black sky", BLACK_SKY_WGSL, desc, None).unwrap();
+    skybox.shader = shaders.insert(shader);
 }
 
 #[derive(Component)]
@@ -116,7 +147,7 @@ fn spawn_boids(mut world: WorldDataMut) {
         }
     }
 
-    let mesh = render_api.create_mesh(&vertices, &[0, 2, 1], None);
+    let mesh = render_api.create_mesh(MeshBatchingMode::Cpu, &vertices, &[0, 2, 1], None);
 
     let material = world
         .as_mut()

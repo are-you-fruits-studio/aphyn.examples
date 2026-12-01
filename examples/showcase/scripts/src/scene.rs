@@ -147,7 +147,7 @@ pub fn setup_scene(mut world: WorldDataMut) {
         mesh::make_sphere(0.85, false),
         mesh::make_dart(),
     ]
-    .map(|(vertices, indices)| mesh_storage.insert(render_api.create_mesh(&vertices, &indices, None)));
+    .map(|(vertices, indices)| mesh_storage.insert(render_api.create_mesh(MeshBatchingMode::Cpu, &vertices, &indices, None)));
 
     let mesh_components = |mesh: &AssetHandle<StandardMesh>, material: &AssetHandle<Material>, position| {
         (
