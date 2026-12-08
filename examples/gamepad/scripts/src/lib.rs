@@ -4,8 +4,8 @@
 //!   reports about the shown pad: id, family, vendor and product id, connection, battery, whether
 //!   it is driven over HID, and its feature flags.
 //! - Output (bottom left): a row per thing the tester can send the pad, label on the left and
-//!   control on the right: light colour swatches (starting at Aphyn's berry, `DEFAULT_LIGHT`, which
-//!   the engine gives the first pad that connects), player LEDs (Off, 1-4, All), spring-loaded
+//!   control on the right: light color swatches (starting at Aphyn's berry, `DEFAULT_LIGHT`, which
+//!   the tester sets on every pad that connects), player LEDs (Off, 1-4, All), spring-loaded
 //!   sliders 0..1 for strong and weak rumble and for left and right trigger rumble, the adaptive
 //!   trigger effect of each trigger (Off, Feedback, Zones, Slope, Weapon, Vibration), motion on /
 //!   off, and Reset all, with the last command sent under it.
@@ -21,7 +21,7 @@
 //! accelerating decay, the vibration fading with it.
 //! Pressing any button on a pad shows that pad. A control whose feature the shown pad lacks is
 //! dimmed and says which feature it needs; it still sends, and the engine ignores the command.
-//! Every command and every connect and disconnect is printed to the console. The colours are
+//! Every command and every connect and disconnect is printed to the console. The colors are
 //! Aphyn's design-system tokens, dark theme (`palette.rs`).
 //!
 //! Gamepads live in `InputResource::gamepads`, keyed by an id that is never reused, so the shown
@@ -35,7 +35,7 @@
 //! rects and text lines into a `Canvas`, which is copied into pools of UI entities spawned at start
 //! (`widgets.rs`). The UI has no click handling of its own, so the layout is plain arithmetic
 //! (`layout.rs`) and the same rects are hit-tested against the cursor on a left click. The window
-//! is cleared to the panel colour, the gaps between panels are UI rects, and the panel borders and
+//! is cleared to the panel color, the gaps between panels are UI rects, and the panel borders and
 //! the pad are gizmo lines, so the gizmos never sit under an opaque UI rect.
 //!
 //! Engine modules: `aphyn_gamepad` (`GamepadInputStorage`, `GamepadButton`, `GamepadAxis`,
@@ -189,7 +189,7 @@ fn spawn_ui(mut world: WorldDataMut) {
 }
 
 // aphyn does not clear the frame, so a sky shader has to redraw every pixel the scene leaves empty;
-// without one, anything that moves leaves a trail. This one fills the window with the panel colour.
+// without one, anything that moves leaves a trail. This one fills the window with the panel color.
 const SKY_WGSL: &str = r#"
 @vertex
 fn vs_main(@builtin(vertex_index) i: u32) -> @builtin(position) vec4<f32> {

@@ -1,7 +1,7 @@
 //! The Output panel: a row per thing the tester can send the shown pad, a label on the left and a
 //! control on the right, then Reset all and the last command sent.
 //!
-//! - Light: colour swatches, the current one outlined; it starts at the engine's default light.
+//! - Light: color swatches, the current one outlined; it starts at the engine's default light.
 //! - Player LEDs: Off, the patterns of players 1-4, All.
 //! - Rumble strong / weak, Trigger rumble L / R: spring-loaded sliders 0..1. While the left button
 //!   is held on one, its value follows the mouse movement (not the click position); on release it
@@ -162,7 +162,7 @@ fn swatches(canvas: &mut Canvas, pointer: Pointer, area: Rect, current: usize, e
     for (i, rect) in parts.into_iter().enumerate() {
         let hover = rect.contains(pointer.position);
         canvas.fill(rect, color(SURFACE_INPUT), 1);
-        // the current light gets a double light frame, which stays visible around any colour
+        // the current light gets a double light frame, which stays visible around any color
         if i == current {
             canvas.outline(rect, color(TEXT_1), 3);
             canvas.outline(rect.inset(1.0, 1.0), color(TEXT_1), 3);

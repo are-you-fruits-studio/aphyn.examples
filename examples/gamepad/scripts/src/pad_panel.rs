@@ -88,7 +88,7 @@ fn values(canvas: &mut Canvas, pad: &GamepadInputStorage) {
     let touches: Vec<String> = pad
         .touches()
         .iter()
-        .filter(|touch| touch.down)
+        .filter(|touch| touch.is_down)
         .map(|touch| format!("#{} ({:.2}, {:.2})", touch.finger, touch.position[0], touch.position[1]))
         .collect();
     let lines = [

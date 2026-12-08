@@ -1,5 +1,5 @@
-//! Aphyn's design-system colours (dark theme), as sRGB hex tokens. The engine's UI and gizmo
-//! colours are linear, so everything goes through `color`, which converts with the exact sRGB
+//! Aphyn's design-system colors (dark theme), as sRGB hex tokens. The engine's UI and gizmo
+//! colors are linear, so everything goes through `color`, which converts with the exact sRGB
 //! curve.
 
 use aphyn::*;
@@ -35,13 +35,13 @@ pub(crate) const AXIS_X: u32 = 0xD2675B;
 pub(crate) const AXIS_Y: u32 = 0x6E9B67;
 pub(crate) const AXIS_Z: u32 = 0x7287B0;
 
-/// An sRGB `0xRRGGBB` token as a linear, opaque colour.
+/// An sRGB `0xRRGGBB` token as a linear, opaque color.
 pub(crate) fn color(hex: u32) -> Vec4<f32> {
     let [_, r, g, b] = hex.to_be_bytes();
     rgb(r, g, b)
 }
 
-/// 8-bit sRGB channels as a linear, opaque colour.
+/// 8-bit sRGB channels as a linear, opaque color.
 pub(crate) fn rgb(r: u8, g: u8, b: u8) -> Vec4<f32> {
     Vec4::new(linear(r), linear(g), linear(b), 1.0)
 }

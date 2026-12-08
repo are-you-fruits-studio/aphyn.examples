@@ -4,7 +4,7 @@
 //!
 //! Gizmos have no fill, so a held button gets a berry outline with rings inside it, and a trigger
 //! bar is filled with horizontal lines. A trigger bar also marks where its digital button last went
-//! down (warning colour) and up (dimmer).
+//! down (warning color) and up (dimmer).
 
 use aphyn::*;
 
@@ -188,7 +188,7 @@ pub(crate) fn draw_pad(lines: &mut FfiVec<GizmoLine>, input: &InputResource, tes
     let touch_color = if held(GamepadButton::Touchpad) { color(BERRY) } else { idle };
     draw_rect(lines, touch_color, w(TOUCHPAD_MIN), w(TOUCHPAD_MAX));
     for touch in pad.map_or(&[][..], |pad| pad.touches()) {
-        if touch.down {
+        if touch.is_down {
             let [u, v] = touch.position.map(|c| c.clamp(0.0, 1.0));
             let size = TOUCHPAD_MAX - TOUCHPAD_MIN;
             let point = TOUCHPAD_MIN + Vec2::new(u * size.x, v * size.y);

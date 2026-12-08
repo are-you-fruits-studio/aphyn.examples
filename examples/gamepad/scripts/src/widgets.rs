@@ -193,7 +193,7 @@ pub(crate) fn segmented(
     }
 }
 
-/// A slider: the input-coloured track, a berry fill up to `value` (0..1) and a knob.
+/// A slider: the input-colored track, a berry fill up to `value` (0..1) and a knob.
 pub(crate) fn slider(canvas: &mut Canvas, track: Rect, value: f32, enabled: bool) {
     let bar = Rect::new(track.min.x, track.center().y - 5.0, track.width(), 10.0);
     canvas.fill(bar, color(SURFACE_INPUT), 1);

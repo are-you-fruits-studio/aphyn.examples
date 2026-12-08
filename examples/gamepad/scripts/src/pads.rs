@@ -91,7 +91,7 @@ impl Tester {
     }
 }
 
-pub(crate) fn track_pads(input: Res<InputResource>, mut tester: ResMut<Tester>) {
+pub(crate) fn track_pads(mut input: ResMut<InputResource>, mut tester: ResMut<Tester>) {
     let ids = sorted_ids(&input);
 
     let gone: Vec<usize> = tester.pads.keys().filter(|id| !ids.contains(id)).copied().collect();
@@ -99,9 +99,10 @@ pub(crate) fn track_pads(input: Res<InputResource>, mut tester: ResMut<Tester>) 
         tester.pads.remove(&id);
         println!("gamepad #{id} disconnected");
     }
-    for (&id, pad) in input.gamepads.iter() {
+    for (&id, pad) in input.gamepads.iter_mut() {
         tester.pads.entry(id).or_insert_with(|| {
             println!("gamepad #{id} connected: {}", describe(pad.info()));
+            pad.set_light(DEFAULT_LIGHT);
             PadState::default()
         });
     }

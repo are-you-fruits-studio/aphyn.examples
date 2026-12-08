@@ -9,15 +9,16 @@
 
 use aphyn::*;
 
-/// Lights to pick from; the engine gives the first pad that connects `DEFAULT_LIGHT`, so it is the
-/// first one and starts out as the current light.
+/// Lights to pick from: pure, saturated colors that are easy to tell apart on a pad's LEDs, after
+/// `DEFAULT_LIGHT`, Aphyn's berry, which the tester gives every pad that connects, so it is the first
+/// one and starts out as the current light.
 pub(crate) const LIGHTS: [(&str, [u8; 3]); 8] = [
     ("berry", DEFAULT_LIGHT),
-    ("red", [0xD2, 0x67, 0x5B]),
-    ("amber", [0xD4, 0xA4, 0x58]),
-    ("green", [0x6E, 0x9B, 0x67]),
-    ("blue", [0x72, 0x87, 0xB0]),
-    ("purple", [0x9D, 0x62, 0xBE]),
+    ("red", [0xFF, 0x00, 0x00]),
+    ("green", [0x00, 0xFF, 0x00]),
+    ("blue", [0x00, 0x00, 0xFF]),
+    ("yellow", [0xFF, 0xC0, 0x00]),
+    ("magenta", [0xFF, 0x00, 0xFF]),
     ("white", [0xFF, 0xFF, 0xFF]),
     ("off", [0, 0, 0]),
 ];
@@ -100,12 +101,12 @@ impl Feature {
 
     pub fn is_supported(self, features: &GamepadFeatures) -> bool {
         match self {
-            Self::Rumble => features.rumble,
-            Self::TriggerRumble => features.trigger_rumble,
-            Self::Light => features.light,
-            Self::PlayerLeds => features.player_leds,
-            Self::TriggerEffects => features.trigger_effects,
-            Self::Motion => features.motion,
+            Self::Rumble => features.has_rumble,
+            Self::TriggerRumble => features.has_trigger_rumble,
+            Self::Light => features.has_light,
+            Self::PlayerLeds => features.has_player_leds,
+            Self::TriggerEffects => features.has_trigger_effects,
+            Self::Motion => features.has_motion,
         }
     }
 }
@@ -152,7 +153,7 @@ mod tests {
     #[test]
     fn missing_features_are_reported() {
         let features = GamepadFeatures {
-            rumble: true,
+            has_rumble: true,
             ..Default::default()
         };
         assert_eq!(report(0, "x".into(), Feature::Rumble, &features).missing, None);

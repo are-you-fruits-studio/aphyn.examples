@@ -124,13 +124,13 @@ pub(crate) fn build(canvas: &mut Canvas, pointer: Pointer, input: &InputResource
 /// The feature flags with readable names, in a fixed order.
 pub(crate) fn feature_list(features: &GamepadFeatures) -> [(&'static str, bool); 8] {
     [
-        ("Analog triggers", features.analog_triggers),
-        ("Rumble", features.rumble),
-        ("Trigger rumble", features.trigger_rumble),
-        ("Light", features.light),
-        ("Player LEDs", features.player_leds),
-        ("Trigger effects", features.trigger_effects),
-        ("Motion", features.motion),
-        ("Touchpad", features.touchpad),
+        ("Analog triggers", features.has_analog_triggers),
+        ("Rumble", features.has_rumble),
+        ("Trigger rumble", features.has_trigger_rumble),
+        ("Light", features.has_light),
+        ("Player LEDs", features.has_player_leds),
+        ("Trigger effects", features.has_trigger_effects),
+        ("Motion", features.has_motion),
+        ("Touchpad", features.has_touchpad),
     ]
 }
