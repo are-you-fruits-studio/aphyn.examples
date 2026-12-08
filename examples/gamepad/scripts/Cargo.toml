@@ -14,4 +14,4 @@ name = "launcher"
 path = "src/main.rs"
 
 [dependencies]
-aphyn = { git = "https://github.com/are-you-fruits-studio/aphyn", rev = "0ef6697cd53954a17fce90a386301bc5006ba9c2" }
+aphyn = { git = "https://github.com/are-you-fruits-studio/aphyn", tag = "v0.27.0" }
