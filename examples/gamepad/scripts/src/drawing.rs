@@ -199,7 +199,7 @@ pub(crate) fn draw_pad(lines: &mut FfiVec<GizmoLine>, input: &InputResource, tes
     }
 }
 
-fn draw_trigger(lines: &mut FfiVec<GizmoLine>, view: PadView, x: f32, value: f32, outline: Vec4<f32>, edges: TriggerEdges) {
+fn draw_trigger(lines: &mut FfiVec<GizmoLine>, view: PadView, x: f32, value: f32, outline: Color, edges: TriggerEdges) {
     let min = view.at(Vec2::new(x - TRIGGER_HALF_WIDTH, TRIGGER_TOP));
     let max = view.at(Vec2::new(x + TRIGGER_HALF_WIDTH, TRIGGER_BOTTOM));
     draw_rect(lines, outline, min, max);

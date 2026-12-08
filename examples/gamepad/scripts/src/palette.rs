@@ -1,6 +1,6 @@
 //! Aphyn's design-system colors (dark theme), as sRGB hex tokens. The engine's UI and gizmo
 //! colors are linear, so everything goes through `color`, which converts with the exact sRGB
-//! curve.
+//! curve (`Color::from_srgb`).
 
 use aphyn::*;
 
@@ -36,23 +36,15 @@ pub(crate) const AXIS_Y: u32 = 0x6E9B67;
 pub(crate) const AXIS_Z: u32 = 0x7287B0;
 
 /// An sRGB `0xRRGGBB` token as a linear, opaque color.
-pub(crate) fn color(hex: u32) -> Vec4<f32> {
+pub(crate) fn color(hex: u32) -> Color {
     let [_, r, g, b] = hex.to_be_bytes();
     rgb(r, g, b)
 }
 
 /// 8-bit sRGB channels as a linear, opaque color.
-pub(crate) fn rgb(r: u8, g: u8, b: u8) -> Vec4<f32> {
-    Vec4::new(linear(r), linear(g), linear(b), 1.0)
-}
-
-fn linear(channel: u8) -> f32 {
-    let c = f32::from(channel) / 255.0;
-    if c <= 0.04045 {
-        c / 12.92
-    } else {
-        ((c + 0.055) / 1.055).powf(2.4)
-    }
+pub(crate) fn rgb(r: u8, g: u8, b: u8) -> Color {
+    let unit = |channel: u8| f32::from(channel) / 255.0;
+    Color::from_srgb(unit(r), unit(g), unit(b), 1.0)
 }
 
 #[cfg(test)]
@@ -61,13 +53,13 @@ mod tests {
 
     #[test]
     fn converts_srgb_hex_to_linear() {
-        assert_eq!(color(0x000000), Vec4::new(0.0, 0.0, 0.0, 1.0));
-        assert_eq!(color(0xFFFFFF), Vec4::new(1.0, 1.0, 1.0, 1.0));
+        assert_eq!(color(0x000000), Color::BLACK);
+        assert_eq!(color(0xFFFFFF), Color::WHITE);
         // sRGB 0x80 is about 21.6 % linear
         let grey = color(0x808080);
-        assert!((grey.x - 0.2158).abs() < 1e-3 && grey.x == grey.z);
+        assert!((grey.r - 0.2158).abs() < 1e-3 && grey.r == grey.b);
         // the channels come out in order
         let berry = color(BERRY);
-        assert!(berry.z > berry.x && berry.x > berry.y);
+        assert!(berry.b > berry.r && berry.r > berry.g);
     }
 }

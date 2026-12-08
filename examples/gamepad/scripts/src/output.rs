@@ -170,8 +170,13 @@ fn swatches(canvas: &mut Canvas, pointer: Pointer, area: Rect, current: usize, e
             canvas.outline(rect, if hover { color(TEXT_2) } else { color(BORDER_STRONG) }, 3);
         }
         let [r, g, b] = LIGHTS[i].1;
-        let swatch = if enabled { rgb(r, g, b) } else { rgb(r, g, b) * 0.35 };
-        canvas.fill(rect.inset(5.0, 5.0), swatch.xyz().xyzn(1.0), 2);
+        let swatch = rgb(r, g, b);
+        let swatch = if enabled {
+            swatch
+        } else {
+            Color::rgb(swatch.r * 0.35, swatch.g * 0.35, swatch.b * 0.35)
+        };
+        canvas.fill(rect.inset(5.0, 5.0), swatch, 2);
         if pointer.clicked_in(rect) {
             clicked = Some(i);
         }

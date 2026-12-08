@@ -29,7 +29,7 @@ pub(crate) enum Align {
 
 struct RectItem {
     rect: Rect,
-    color: Vec4<f32>,
+    color: Color,
     layer: u8,
 }
 
@@ -37,7 +37,7 @@ struct TextItem {
     rect: Rect,
     text: String,
     size: f32,
-    color: Vec4<f32>,
+    color: Color,
     align: Align,
 }
 
@@ -54,12 +54,12 @@ impl Canvas {
     }
 
     /// A filled rect; a higher `layer` is drawn in front.
-    pub fn fill(&mut self, rect: Rect, color: Vec4<f32>, layer: u8) {
+    pub fn fill(&mut self, rect: Rect, color: Color, layer: u8) {
         self.rects.push(RectItem { rect, color, layer });
     }
 
     /// A one-pixel outline made of four thin rects.
-    pub fn outline(&mut self, rect: Rect, color: Vec4<f32>, layer: u8) {
+    pub fn outline(&mut self, rect: Rect, color: Color, layer: u8) {
         let Rect { min, max } = rect;
         for edge in [
             Rect::new(min.x, min.y, max.x - min.x, 1.0),
@@ -72,7 +72,7 @@ impl Canvas {
     }
 
     /// One line of text, centred vertically in `rect` and cut to fit its width.
-    pub fn text(&mut self, rect: Rect, text: &str, size: f32, color: Vec4<f32>, align: Align) {
+    pub fn text(&mut self, rect: Rect, text: &str, size: f32, color: Color, align: Align) {
         self.texts.push(TextItem {
             rect,
             text: fit_text(text, rect.width(), size),
@@ -129,7 +129,7 @@ pub(crate) enum Look {
     Disabled,
 }
 
-fn control_fill(pointer: Pointer, rect: Rect, look: Look) -> Vec4<f32> {
+fn control_fill(pointer: Pointer, rect: Rect, look: Look) -> Color {
     let hover = rect.contains(pointer.position);
     match look {
         _ if hover && pointer.down => color(ACCENT_PRESS),
@@ -139,7 +139,7 @@ fn control_fill(pointer: Pointer, rect: Rect, look: Look) -> Vec4<f32> {
     }
 }
 
-fn label_color(look: Look) -> Vec4<f32> {
+fn label_color(look: Look) -> Color {
     match look {
         Look::Disabled => color(TEXT_DISABLED),
         _ => color(TEXT_1),

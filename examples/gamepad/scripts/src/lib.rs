@@ -214,13 +214,13 @@ fn use_panel_sky(
         ..Default::default()
     };
     let sky = color(SURFACE_PANEL);
-    let rgba = format!("{:.6}, {:.6}, {:.6}, 1.0", sky.x, sky.y, sky.z);
+    let rgba = format!("{:.6}, {:.6}, {:.6}, 1.0", sky.r, sky.g, sky.b);
     let source = SKY_WGSL.replace("SKY_COLOR", &rgba);
     let shader = render_api.create_shader("panel sky", &source, desc, None).unwrap();
     skybox.shader = shaders.insert(shader);
 }
 
-fn draw_ring(lines: &mut FfiVec<GizmoLine>, color: Vec4<f32>, center: Vec2<f32>, radius: f32, segments: usize) {
+fn draw_ring(lines: &mut FfiVec<GizmoLine>, color: Color, center: Vec2<f32>, radius: f32, segments: usize) {
     let points: Vec<_> = (0..segments)
         .map(|i| {
             let (sin, cos) = (TAU * i as f32 / segments as f32).sin_cos();
@@ -230,7 +230,7 @@ fn draw_ring(lines: &mut FfiVec<GizmoLine>, color: Vec4<f32>, center: Vec2<f32>,
     draw_loop(lines, color, &points);
 }
 
-fn draw_rect(lines: &mut FfiVec<GizmoLine>, color: Vec4<f32>, min: Vec2<f32>, max: Vec2<f32>) {
+fn draw_rect(lines: &mut FfiVec<GizmoLine>, color: Color, min: Vec2<f32>, max: Vec2<f32>) {
     draw_loop(
         lines,
         color,
@@ -243,14 +243,14 @@ fn draw_rect(lines: &mut FfiVec<GizmoLine>, color: Vec4<f32>, min: Vec2<f32>, ma
     );
 }
 
-fn draw_loop(lines: &mut FfiVec<GizmoLine>, color: Vec4<f32>, points: &[Vec3<f32>]) {
+fn draw_loop(lines: &mut FfiVec<GizmoLine>, color: Color, points: &[Vec3<f32>]) {
     for (i, &start) in points.iter().enumerate() {
         let end = points[(i + 1) % points.len()];
         lines.push(GizmoLine { start, end, color });
     }
 }
 
-fn draw_line(lines: &mut FfiVec<GizmoLine>, color: Vec4<f32>, start: Vec2<f32>, end: Vec2<f32>) {
+fn draw_line(lines: &mut FfiVec<GizmoLine>, color: Color, start: Vec2<f32>, end: Vec2<f32>) {
     lines.push(GizmoLine {
         start: start.xyn(0.0),
         end: end.xyn(0.0),

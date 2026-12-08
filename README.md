@@ -30,7 +30,7 @@ with `aphyn build`.
 | [custom_shaders](examples/custom_shaders) | Custom WGSL shaders as assets: attribute debug views, a copy of the lit shader, toon, vertex waves, dissolve with bloom (F5 reloads shaders, B toggles bloom) | `just dev custom_shaders` |
 | [clustered_lights](examples/clustered_lights) | Many lights on many objects: 2000 lit cubes and spheres under 1024 moving point and spot lights, shaded with clustered lighting | `just dev clustered_lights` |
 | [voxel_house](examples/voxel_house) | Stress test: a house of cube entities that explodes (Space), resets (R) and rebuilds from up to 352k cubes (1-9) | `just dev voxel_house` |
-| [gamepad](examples/gamepad) | A mouse-driven gamepad tester: device info and feature flags, light, player LEDs, rumble sliders, adaptive trigger effects and motion, a live schematic pad, gyro and accelerometer readouts; pins the engine prerelease `v0.27.0-gamepad.1` until the engine release with `aphyn_gamepad` | `just dev gamepad` |
+| [gamepad](examples/gamepad) | A mouse-driven gamepad tester: device info and feature flags, light, player LEDs, rumble sliders, adaptive trigger effects and motion, a live schematic pad, gyro and accelerometer readouts; built on engine v0.27.0 (its release commit, until the `v0.27.0` tag is published) | `just dev gamepad` |
 
 `just dev <name>` is `cargo run --manifest-path examples/<name>/scripts/Cargo.toml`.
 
