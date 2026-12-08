@@ -127,7 +127,7 @@ checksum = "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902"
 [[package]]
 name = "aphyn"
 version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#210713918ed0abbe1e0508bbc3ae5caed7aae7df"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#5d326928bafa0957570d6c5ad748fad1c97423a7"
 dependencies = [
  "aphyn_animation",
  "aphyn_any",
@@ -167,7 +167,7 @@ dependencies = [
 [[package]]
 name = "aphyn_animation"
 version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#210713918ed0abbe1e0508bbc3ae5caed7aae7df"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#5d326928bafa0957570d6c5ad748fad1c97423a7"
 dependencies = [
  "aphyn_any",
  "aphyn_asset_storage",
@@ -185,7 +185,7 @@ dependencies = [
 [[package]]
 name = "aphyn_any"
 version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#210713918ed0abbe1e0508bbc3ae5caed7aae7df"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#5d326928bafa0957570d6c5ad748fad1c97423a7"
 dependencies = [
  "aphyn_ffi",
 ]
@@ -193,7 +193,7 @@ dependencies = [
 [[package]]
 name = "aphyn_app"
 version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#210713918ed0abbe1e0508bbc3ae5caed7aae7df"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#5d326928bafa0957570d6c5ad748fad1c97423a7"
 dependencies = [
  "aphyn_ecs",
  "aphyn_ffi",
@@ -214,7 +214,7 @@ dependencies = [
 [[package]]
 name = "aphyn_app_launcher"
 version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#210713918ed0abbe1e0508bbc3ae5caed7aae7df"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#5d326928bafa0957570d6c5ad748fad1c97423a7"
 dependencies = [
  "aphyn_app",
  "aphyn_ecs",
@@ -226,7 +226,7 @@ dependencies = [
 [[package]]
 name = "aphyn_asset_loading"
 version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#210713918ed0abbe1e0508bbc3ae5caed7aae7df"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#5d326928bafa0957570d6c5ad748fad1c97423a7"
 dependencies = [
  "aphyn_animation",
  "aphyn_asset_storage",
@@ -255,7 +255,7 @@ dependencies = [
 [[package]]
 name = "aphyn_asset_storage"
 version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#210713918ed0abbe1e0508bbc3ae5caed7aae7df"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#5d326928bafa0957570d6c5ad748fad1c97423a7"
 dependencies = [
  "aphyn_ecs",
  "aphyn_ffi",
@@ -266,7 +266,7 @@ dependencies = [
 [[package]]
 name = "aphyn_audio"
 version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#210713918ed0abbe1e0508bbc3ae5caed7aae7df"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#5d326928bafa0957570d6c5ad748fad1c97423a7"
 dependencies = [
  "aphyn_asset_storage",
  "aphyn_ecs",
@@ -281,7 +281,7 @@ dependencies = [
 [[package]]
 name = "aphyn_collision"
 version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#210713918ed0abbe1e0508bbc3ae5caed7aae7df"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#5d326928bafa0957570d6c5ad748fad1c97423a7"
 dependencies = [
  "aphyn_ecs",
  "aphyn_ffi",
@@ -295,12 +295,12 @@ dependencies = [
 [[package]]
 name = "aphyn_control_flow_macros"
 version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#210713918ed0abbe1e0508bbc3ae5caed7aae7df"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#5d326928bafa0957570d6c5ad748fad1c97423a7"
 
 [[package]]
 name = "aphyn_ecs"
 version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#210713918ed0abbe1e0508bbc3ae5caed7aae7df"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#5d326928bafa0957570d6c5ad748fad1c97423a7"
 dependencies = [
  "aphyn_any",
  "aphyn_ecs_macros",
@@ -316,17 +316,17 @@ dependencies = [
 [[package]]
 name = "aphyn_ecs_macros"
 version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#210713918ed0abbe1e0508bbc3ae5caed7aae7df"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#5d326928bafa0957570d6c5ad748fad1c97423a7"
 
 [[package]]
 name = "aphyn_entry_point"
 version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#210713918ed0abbe1e0508bbc3ae5caed7aae7df"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#5d326928bafa0957570d6c5ad748fad1c97423a7"
 
 [[package]]
 name = "aphyn_ffi"
 version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#210713918ed0abbe1e0508bbc3ae5caed7aae7df"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#5d326928bafa0957570d6c5ad748fad1c97423a7"
 dependencies = [
  "hashbrown 0.17.2",
  "serde",
@@ -335,16 +335,15 @@ dependencies = [
 [[package]]
 name = "aphyn_file_storage"
 version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#210713918ed0abbe1e0508bbc3ae5caed7aae7df"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#5d326928bafa0957570d6c5ad748fad1c97423a7"
 
 [[package]]
 name = "aphyn_gamepad"
 version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#210713918ed0abbe1e0508bbc3ae5caed7aae7df"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#5d326928bafa0957570d6c5ad748fad1c97423a7"
 dependencies = [
  "aphyn_ffi",
  "gilrs",
- "gilrs-core",
  "hidapi",
  "windows",
 ]
@@ -352,7 +351,7 @@ dependencies = [
 [[package]]
 name = "aphyn_gltf"
 version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#210713918ed0abbe1e0508bbc3ae5caed7aae7df"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#5d326928bafa0957570d6c5ad748fad1c97423a7"
 dependencies = [
  "aphyn_math",
  "gltf",
@@ -361,7 +360,7 @@ dependencies = [
 [[package]]
 name = "aphyn_math"
 version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#210713918ed0abbe1e0508bbc3ae5caed7aae7df"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#5d326928bafa0957570d6c5ad748fad1c97423a7"
 dependencies = [
  "aphyn_swizzling",
  "aphyn_utils",
@@ -371,7 +370,7 @@ dependencies = [
 [[package]]
 name = "aphyn_math_macros"
 version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#210713918ed0abbe1e0508bbc3ae5caed7aae7df"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#5d326928bafa0957570d6c5ad748fad1c97423a7"
 dependencies = [
  "aphyn_math",
 ]
@@ -379,7 +378,7 @@ dependencies = [
 [[package]]
 name = "aphyn_modules"
 version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#210713918ed0abbe1e0508bbc3ae5caed7aae7df"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#5d326928bafa0957570d6c5ad748fad1c97423a7"
 dependencies = [
  "aphyn_animation",
  "aphyn_any",
@@ -407,7 +406,7 @@ dependencies = [
 [[package]]
 name = "aphyn_noise"
 version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#210713918ed0abbe1e0508bbc3ae5caed7aae7df"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#5d326928bafa0957570d6c5ad748fad1c97423a7"
 dependencies = [
  "aphyn_math",
 ]
@@ -415,7 +414,7 @@ dependencies = [
 [[package]]
 name = "aphyn_physics"
 version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#210713918ed0abbe1e0508bbc3ae5caed7aae7df"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#5d326928bafa0957570d6c5ad748fad1c97423a7"
 dependencies = [
  "aphyn_collision",
  "aphyn_ecs",
@@ -431,7 +430,7 @@ dependencies = [
 [[package]]
 name = "aphyn_prefab"
 version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#210713918ed0abbe1e0508bbc3ae5caed7aae7df"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#5d326928bafa0957570d6c5ad748fad1c97423a7"
 dependencies = [
  "aphyn_asset_storage",
  "aphyn_audio",
@@ -447,7 +446,7 @@ dependencies = [
 [[package]]
 name = "aphyn_profiling"
 version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#210713918ed0abbe1e0508bbc3ae5caed7aae7df"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#5d326928bafa0957570d6c5ad748fad1c97423a7"
 dependencies = [
  "aphyn_ffi",
 ]
@@ -455,7 +454,7 @@ dependencies = [
 [[package]]
 name = "aphyn_project_settings"
 version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#210713918ed0abbe1e0508bbc3ae5caed7aae7df"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#5d326928bafa0957570d6c5ad748fad1c97423a7"
 dependencies = [
  "aphyn_ecs",
  "aphyn_ffi",
@@ -467,7 +466,7 @@ dependencies = [
 [[package]]
 name = "aphyn_reflection"
 version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#210713918ed0abbe1e0508bbc3ae5caed7aae7df"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#5d326928bafa0957570d6c5ad748fad1c97423a7"
 dependencies = [
  "aphyn_any",
  "aphyn_ffi",
@@ -478,7 +477,7 @@ dependencies = [
 [[package]]
 name = "aphyn_reflection_ecs"
 version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#210713918ed0abbe1e0508bbc3ae5caed7aae7df"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#5d326928bafa0957570d6c5ad748fad1c97423a7"
 dependencies = [
  "aphyn_ecs",
  "aphyn_reflection",
@@ -487,7 +486,7 @@ dependencies = [
 [[package]]
 name = "aphyn_reflection_macros"
 version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#210713918ed0abbe1e0508bbc3ae5caed7aae7df"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#5d326928bafa0957570d6c5ad748fad1c97423a7"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -497,7 +496,7 @@ dependencies = [
 [[package]]
 name = "aphyn_render"
 version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#210713918ed0abbe1e0508bbc3ae5caed7aae7df"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#5d326928bafa0957570d6c5ad748fad1c97423a7"
 dependencies = [
  "aphyn_asset_storage",
  "aphyn_ecs",
@@ -513,7 +512,7 @@ dependencies = [
 [[package]]
 name = "aphyn_render_core"
 version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#210713918ed0abbe1e0508bbc3ae5caed7aae7df"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#5d326928bafa0957570d6c5ad748fad1c97423a7"
 dependencies = [
  "aphyn_ffi",
  "aphyn_reflection",
@@ -527,7 +526,7 @@ dependencies = [
 [[package]]
 name = "aphyn_render_features"
 version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#210713918ed0abbe1e0508bbc3ae5caed7aae7df"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#5d326928bafa0957570d6c5ad748fad1c97423a7"
 dependencies = [
  "aphyn_asset_storage",
  "aphyn_ecs",
@@ -545,7 +544,7 @@ dependencies = [
 [[package]]
 name = "aphyn_serialization"
 version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#210713918ed0abbe1e0508bbc3ae5caed7aae7df"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#5d326928bafa0957570d6c5ad748fad1c97423a7"
 dependencies = [
  "aphyn_any",
  "aphyn_ffi",
@@ -558,7 +557,7 @@ dependencies = [
 [[package]]
 name = "aphyn_serialization_ecs"
 version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#210713918ed0abbe1e0508bbc3ae5caed7aae7df"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#5d326928bafa0957570d6c5ad748fad1c97423a7"
 dependencies = [
  "aphyn_ecs",
  "aphyn_serialization",
@@ -567,7 +566,7 @@ dependencies = [
 [[package]]
 name = "aphyn_serialization_macros"
 version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#210713918ed0abbe1e0508bbc3ae5caed7aae7df"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#5d326928bafa0957570d6c5ad748fad1c97423a7"
 dependencies = [
  "quote",
  "syn 2.0.119",
@@ -576,12 +575,12 @@ dependencies = [
 [[package]]
 name = "aphyn_swizzling"
 version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#210713918ed0abbe1e0508bbc3ae5caed7aae7df"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#5d326928bafa0957570d6c5ad748fad1c97423a7"
 
 [[package]]
 name = "aphyn_time"
 version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#210713918ed0abbe1e0508bbc3ae5caed7aae7df"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#5d326928bafa0957570d6c5ad748fad1c97423a7"
 dependencies = [
  "aphyn_ecs",
  "aphyn_ffi",
@@ -590,7 +589,7 @@ dependencies = [
 [[package]]
 name = "aphyn_transform"
 version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#210713918ed0abbe1e0508bbc3ae5caed7aae7df"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#5d326928bafa0957570d6c5ad748fad1c97423a7"
 dependencies = [
  "aphyn_ecs",
  "aphyn_ffi",
@@ -606,7 +605,7 @@ dependencies = [
 [[package]]
 name = "aphyn_ui"
 version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#210713918ed0abbe1e0508bbc3ae5caed7aae7df"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#5d326928bafa0957570d6c5ad748fad1c97423a7"
 dependencies = [
  "ab_glyph",
  "aphyn_asset_storage",
@@ -625,7 +624,7 @@ dependencies = [
 [[package]]
 name = "aphyn_utils"
 version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#210713918ed0abbe1e0508bbc3ae5caed7aae7df"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#5d326928bafa0957570d6c5ad748fad1c97423a7"
 dependencies = [
  "aphyn_ffi",
  "aphyn_profiling",
@@ -634,12 +633,12 @@ dependencies = [
 [[package]]
 name = "aphyn_wavefront"
 version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#210713918ed0abbe1e0508bbc3ae5caed7aae7df"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#5d326928bafa0957570d6c5ad748fad1c97423a7"
 
 [[package]]
 name = "aphyn_window"
 version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#210713918ed0abbe1e0508bbc3ae5caed7aae7df"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?branch=feat%2Fgamepad#5d326928bafa0957570d6c5ad748fad1c97423a7"
 dependencies = [
  "aphyn_ecs",
  "aphyn_ffi",
