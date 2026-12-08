@@ -14,4 +14,4 @@ name = "launcher"
 path = "src/main.rs"
 
 [dependencies]
-aphyn = { git = "https://github.com/are-you-fruits-studio/aphyn", branch = "feat/gamepad" }
+aphyn = { git = "https://github.com/are-you-fruits-studio/aphyn", tag = "v0.27.0-gamepad.1" }
