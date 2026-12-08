@@ -1,0 +1,17 @@
+[package]
+name = "gamepad"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[lib]
+name = "aphynapp"
+crate-type = ["cdylib", "lib"]
+
+[[bin]]
+name = "launcher"
+path = "src/main.rs"
+
+[dependencies]
+aphyn = { path = "../../../../aphyn" }
