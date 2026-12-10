@@ -28,10 +28,10 @@ const PING_MIN_RADIUS: f32 = 6.0;
 const PING_MAX_RADIUS: f32 = 34.0;
 const PING_SEGMENTS: usize = 32;
 
-const SQUARE_IDLE: Vec4<f32> = Vec4::new(0.7, 0.75, 0.85, 1.0);
-const SQUARE_SELECTED: Vec4<f32> = Vec4::new(1.0, 0.8, 0.15, 1.0);
-const MARQUEE: Vec4<f32> = Vec4::new(0.3, 0.9, 1.0, 1.0);
-const PING: Vec4<f32> = Vec4::new(1.0, 0.85, 0.2, 1.0);
+const SQUARE_IDLE: Color = Color::new(0.7, 0.75, 0.85, 1.0);
+const SQUARE_SELECTED: Color = Color::new(1.0, 0.8, 0.15, 1.0);
+const MARQUEE: Color = Color::new(0.3, 0.9, 1.0, 1.0);
+const PING: Color = Color::new(1.0, 0.85, 0.2, 1.0);
 
 struct Square {
     center: Vec2<f32>,
@@ -209,12 +209,13 @@ fn draw_pings(pings: Res<Pings>, mut gizmos: ResMut<GizmosResource>) {
         let t = (ping.age / PING_LIFETIME).clamp(0.0, 1.0);
         let radius = lerp(PING_MIN_RADIUS, PING_MAX_RADIUS, t);
         // gizmo lines are drawn without blending, so alpha does nothing: fade towards the black background
-        let color = (PING.xyz() * (1.0 - t)).xyzn(PING.w);
+        let fade = 1.0 - t;
+        let color = Color::new(PING.r * fade, PING.g * fade, PING.b * fade, PING.a);
         draw_ring(lines, color, ping.position, radius, PING_SEGMENTS);
     }
 }
 
-fn draw_square(lines: &mut FfiVec<GizmoLine>, color: Vec4<f32>, center: Vec2<f32>, half_size: f32) {
+fn draw_square(lines: &mut FfiVec<GizmoLine>, color: Color, center: Vec2<f32>, half_size: f32) {
     draw_loop(
         lines,
         color,

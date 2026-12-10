@@ -33,7 +33,7 @@ use std::collections::HashMap;
 use aphyn::*;
 
 const STRESS_SOURCES_COUNT: usize = 5;
-const WAVEFORM_COLOR: Vec4<f32> = Vec4::new(0.3, 1.0, 0.4, 1.0);
+const WAVEFORM_COLOR: Color = Color::new(0.3, 1.0, 0.4, 1.0);
 
 aphyn_entry_point!(init_app);
 

@@ -81,8 +81,8 @@ pub fn spawn_camera(mut world: WorldDataBuilderMut) {
 pub fn setup_scene(mut world: WorldDataMut) {
     let cube = mesh::upload(&mut world, mesh::make_cube());
     let sphere = mesh::upload(&mut world, mesh::make_sphere(24, 16));
-    let materials = COLORS.map(|[r, g, b]| lit(&mut world, Vec4::new(r, g, b, 1.0), 0.6));
-    let floor_material = lit(&mut world, Vec4::new(0.55, 0.55, 0.55, 1.0), 0.9);
+    let materials = COLORS.map(|[r, g, b]| lit(&mut world, Color::rgb(r, g, b), 0.6));
+    let floor_material = lit(&mut world, Color::rgb(0.55, 0.55, 0.55), 0.9);
 
     let mut ec = world.entities_mut();
 
@@ -131,9 +131,9 @@ pub fn setup_scene(mut world: WorldDataMut) {
     spawn_lights(&mut world);
 }
 
-fn lit(world: &mut WorldDataMut, color: Vec4<f32>, roughness: f32) -> AssetHandle<Material> {
+fn lit(world: &mut WorldDataMut, color: Color, roughness: f32) -> AssetHandle<Material> {
     let mut data = MaterialData::new();
-    data.insert("color", MaterialDataValue::Vec4(color));
+    data.insert("color", MaterialDataValue::Color(color));
     data.insert("metallic", MaterialDataValue::F32(0.0));
     data.insert("roughness", MaterialDataValue::F32(roughness));
 

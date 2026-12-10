@@ -32,7 +32,7 @@ aphyn_entry_point!(init_app);
 const CIRCLE_SIZE: f32 = 0.28;
 const CIRCLE_ANCHOR_X: f32 = 0.68;
 const CIRCLE_TEXTURE_SIZE: u32 = 128;
-const CIRCLE_COLOR: Vec4<f32> = Vec4::new(0.2, 0.9, 0.3, 1.0);
+const CIRCLE_COLOR: Color = Color::new(0.2, 0.9, 0.3, 1.0);
 const CIRCLE_PULSE_GAIN: f32 = 2.0;
 const CIRCLE_PULSE_MAX: f32 = 1.8;
 // share of the previous loudness kept per 1/60 s, so the pulse does not jitter
@@ -51,8 +51,8 @@ const LABEL_CHARS: usize = 6;
 const BAR_CHARS: usize = 14;
 const READOUT_CHARS: usize = 5;
 
-const FIELD_COLOR: Vec4<f32> = Vec4::new(0.95, 0.95, 0.95, 1.0);
-const DIM_COLOR: Vec4<f32> = Vec4::new(0.6, 0.6, 0.65, 1.0);
+const FIELD_COLOR: Color = Color::new(0.95, 0.95, 0.95, 1.0);
+const DIM_COLOR: Color = Color::new(0.6, 0.6, 0.65, 1.0);
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Param {
@@ -342,7 +342,7 @@ fn ui_rect(
     )
 }
 
-fn text(font: &AssetHandle<Font>, text: &str, color: Vec4<f32>) -> TextComponent {
+fn text(font: &AssetHandle<Font>, text: &str, color: Color) -> TextComponent {
     TextComponent {
         font: font.clone(),
         text: text.into(),
@@ -358,15 +358,8 @@ fn text(font: &AssetHandle<Font>, text: &str, color: Vec4<f32>) -> TextComponent
 
 // UI colors are linear; this turns an sRGB color (as a color picker shows it) into linear with
 // the exact sRGB curve. 0 and 1 are the same in both.
-fn srgb_to_linear(color: Vec4<f32>) -> Vec4<f32> {
-    let channel = |c: f32| {
-        if c <= 0.04045 {
-            c / 12.92
-        } else {
-            ((c + 0.055) / 1.055).powf(2.4)
-        }
-    };
-    color.xyz().map(channel).xyzn(color.w)
+fn srgb_to_linear(color: Color) -> Color {
+    Color::from_srgb(color.r, color.g, color.b, color.a)
 }
 
 fn type_text(text_input: Evt<TextInputEvent>, mut fields: WorldQuery<&mut TextComponent, WithFilter<InputField>>) {
