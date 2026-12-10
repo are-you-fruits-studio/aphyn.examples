@@ -312,13 +312,25 @@ impl VignetteFeature {
             self.gpu = Some(VignetteGpu {
                 shader,
                 sampler: core.create_sampler(Some("vignette"), GpuFilterMode::Linear),
-                source: core.create_texture(Some("vignette source"), target.size(), target.format(), 1),
+                source: core.create_texture(
+                    Some("vignette source"),
+                    target.size(),
+                    GpuTextureDimension::D2,
+                    target.format(),
+                    1,
+                ),
             });
         }
         let gpu = self.gpu.as_mut().unwrap();
 
         if gpu.source.size() != target.size() || gpu.source.format() != target.format() {
-            gpu.source = core.create_texture(Some("vignette source"), target.size(), target.format(), 1);
+            gpu.source = core.create_texture(
+                Some("vignette source"),
+                target.size(),
+                GpuTextureDimension::D2,
+                target.format(),
+                1,
+            );
         }
 
         // a pass cannot sample the texture it draws into, so it reads from a copy
@@ -333,6 +345,7 @@ impl VignetteFeature {
                 target: Some(GpuRenderPassTarget {
                     view: target,
                     mip_level: 0,
+                    layer: 0,
                     ops: GpuPassOps::Load,
                 }),
                 depth: None,
@@ -342,6 +355,7 @@ impl VignetteFeature {
                         GpuBinding::Texture {
                             texture: &gpu.source,
                             mip_level: None,
+                            layer: None,
                         },
                     ),
                     (1, GpuBinding::Sampler(&gpu.sampler)),

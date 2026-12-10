@@ -198,11 +198,11 @@ fn follow_cursor(
 
     for (follow, transform) in followers.iter_mut() {
         transform.position = camera_transform.position + mouse_world_dir * follow.distance;
-        draw_cross(gizmos.space(RenderSpace::World), transform.position, Vec4::splat(1.0));
+        draw_cross(gizmos.space(RenderSpace::World), transform.position, Color::WHITE);
     }
 }
 
-fn draw_cross(gizmos: &mut FfiVec<GizmoLine>, center: Vec3<f32>, color: Vec4<f32>) {
+fn draw_cross(gizmos: &mut FfiVec<GizmoLine>, center: Vec3<f32>, color: Color) {
     let half_size = 0.1_f32;
 
     for axis in [Vec3::<f32>::X, Vec3::<f32>::Y, Vec3::<f32>::Z] {

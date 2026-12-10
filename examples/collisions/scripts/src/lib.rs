@@ -30,11 +30,11 @@ const CELL_SIZE: f32 = 9.0;
 const CAMERA_SPEED: f32 = 0.6;
 const CAMERA_TURN_SPEED: f64 = 0.6;
 
-const IDLE: Vec4<f32> = Vec4::new(0.5, 0.5, 0.5, 1.0);
-const HOVERED: Vec4<f32> = Vec4::new(1.0, 0.0, 0.0, 1.0);
-const PRESSED: Vec4<f32> = Vec4::new(0.0, 1.0, 0.0, 1.0);
-const OVERLAPPING: Vec4<f32> = Vec4::new(1.0, 0.0, 0.0, 1.0);
-const SEPARATE: Vec4<f32> = Vec4::new(0.0, 1.0, 0.0, 1.0);
+const IDLE: Color = Color::new(0.5, 0.5, 0.5, 1.0);
+const HOVERED: Color = Color::new(1.0, 0.0, 0.0, 1.0);
+const PRESSED: Color = Color::new(0.0, 1.0, 0.0, 1.0);
+const OVERLAPPING: Color = Color::new(1.0, 0.0, 0.0, 1.0);
+const SEPARATE: Color = Color::new(0.0, 1.0, 0.0, 1.0);
 
 aphyn_entry_point!(init_app);
 
@@ -100,7 +100,7 @@ fn use_black_sky(
 #[derive(Component)]
 struct Cell {
     space: RenderSpace,
-    color: Vec4<f32>,
+    color: Color,
 }
 
 fn spawn_scene(mut world: WorldDataMut) {
@@ -229,7 +229,7 @@ fn draw_overlap_test(mut gizmos: ResMut<GizmosResource>) {
     draw_shape(lines, color, rotated_box);
 }
 
-fn draw_shape(lines: &mut FfiVec<GizmoLine>, color: Vec4<f32>, shape: CollisionShape) {
+fn draw_shape(lines: &mut FfiVec<GizmoLine>, color: Color, shape: CollisionShape) {
     match shape {
         CollisionShape::Point(point) => draw_point(lines, color, point),
         CollisionShape::Line(line) => draw_line(lines, color, line),
@@ -248,7 +248,7 @@ fn draw_shape(lines: &mut FfiVec<GizmoLine>, color: Vec4<f32>, shape: CollisionS
     }
 }
 
-fn draw_point(lines: &mut FfiVec<GizmoLine>, color: Vec4<f32>, point: Vec3<f32>) {
+fn draw_point(lines: &mut FfiVec<GizmoLine>, color: Color, point: Vec3<f32>) {
     let size = 0.05_f32;
 
     for axis in [Vec3::<f32>::X, Vec3::<f32>::Y, Vec3::<f32>::Z] {
@@ -260,7 +260,7 @@ fn draw_point(lines: &mut FfiVec<GizmoLine>, color: Vec4<f32>, point: Vec3<f32>)
     }
 }
 
-fn draw_line(lines: &mut FfiVec<GizmoLine>, color: Vec4<f32>, line: CollisionLine) {
+fn draw_line(lines: &mut FfiVec<GizmoLine>, color: Color, line: CollisionLine) {
     // unrestricted ends are drawn long instead of infinite
     let mut start = line.start;
     let mut end = line.end;
@@ -275,7 +275,7 @@ fn draw_line(lines: &mut FfiVec<GizmoLine>, color: Vec4<f32>, line: CollisionLin
     lines.push(GizmoLine { start, end, color });
 }
 
-fn draw_box(lines: &mut FfiVec<GizmoLine>, color: Vec4<f32>, corners: [Vec3<f32>; 8]) {
+fn draw_box(lines: &mut FfiVec<GizmoLine>, color: Color, corners: [Vec3<f32>; 8]) {
     // corner i is on the +extent side of x, y, z when bit 1, 2, 4 of i is set (`CollisionAabb::corners`),
     // so an edge joins two corners that differ in exactly one bit
     for i in 0..8 {
@@ -291,7 +291,7 @@ fn draw_box(lines: &mut FfiVec<GizmoLine>, color: Vec4<f32>, corners: [Vec3<f32>
     }
 }
 
-fn draw_sphere(lines: &mut FfiVec<GizmoLine>, color: Vec4<f32>, sphere: CollisionSphere) {
+fn draw_sphere(lines: &mut FfiVec<GizmoLine>, color: Color, sphere: CollisionSphere) {
     let circle = |plane: fn(f32, f32) -> Vec3<f32>| -> Vec<Vec3<f32>> {
         (0..20)
             .map(|i| {
@@ -307,7 +307,7 @@ fn draw_sphere(lines: &mut FfiVec<GizmoLine>, color: Vec4<f32>, sphere: Collisio
 }
 
 // Closed polyline: each point is joined to the next and the last to the first.
-fn draw_loop(lines: &mut FfiVec<GizmoLine>, color: Vec4<f32>, points: &[Vec3<f32>]) {
+fn draw_loop(lines: &mut FfiVec<GizmoLine>, color: Color, points: &[Vec3<f32>]) {
     for (i, &start) in points.iter().enumerate() {
         let end = points[(i + 1) % points.len()];
         lines.push(GizmoLine { start, end, color });

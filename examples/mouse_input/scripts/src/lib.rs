@@ -41,11 +41,11 @@ const CIRCLE_EASING: f32 = 0.15;
 // border corners in clip space, just inside the window edges
 const BORDER_INSET: f32 = 0.98;
 
-const WHITE: Vec4<f32> = Vec4::new(1.0, 1.0, 1.0, 1.0);
-const GREEN: Vec4<f32> = Vec4::new(0.2, 1.0, 0.35, 1.0);
-const RED: Vec4<f32> = Vec4::new(1.0, 0.25, 0.2, 1.0);
-const BLUE: Vec4<f32> = Vec4::new(0.3, 0.5, 1.0, 1.0);
-const GREY: Vec4<f32> = Vec4::new(0.3, 0.3, 0.3, 1.0);
+const WHITE: Color = Color::new(1.0, 1.0, 1.0, 1.0);
+const GREEN: Color = Color::new(0.2, 1.0, 0.35, 1.0);
+const RED: Color = Color::new(1.0, 0.25, 0.2, 1.0);
+const BLUE: Color = Color::new(0.3, 0.5, 1.0, 1.0);
+const GREY: Color = Color::new(0.3, 0.3, 0.3, 1.0);
 
 aphyn_entry_point!(init_app);
 
@@ -53,12 +53,12 @@ aphyn_entry_point!(init_app);
 struct Circle {
     position: Vec2<f32>,
     radius: f32,
-    color: Vec4<f32>,
+    color: Color,
 }
 
 #[derive(Resource)]
 struct Border {
-    color: Vec4<f32>,
+    color: Color,
 }
 
 pub fn init_app(ctx: AppInitCtx) {
@@ -232,7 +232,7 @@ fn print_mouse_events(input: Res<InputResource>) {
     }
 }
 
-fn draw_ring(lines: &mut FfiVec<GizmoLine>, color: Vec4<f32>, center: Vec2<f32>, radius: f32, segments: usize) {
+fn draw_ring(lines: &mut FfiVec<GizmoLine>, color: Color, center: Vec2<f32>, radius: f32, segments: usize) {
     let points: Vec<_> = (0..segments)
         .map(|i| {
             let (sin, cos) = (TAU * i as f32 / segments as f32).sin_cos();
@@ -242,7 +242,7 @@ fn draw_ring(lines: &mut FfiVec<GizmoLine>, color: Vec4<f32>, center: Vec2<f32>,
     draw_loop(lines, color, &points);
 }
 
-fn draw_loop(lines: &mut FfiVec<GizmoLine>, color: Vec4<f32>, points: &[Vec3<f32>]) {
+fn draw_loop(lines: &mut FfiVec<GizmoLine>, color: Color, points: &[Vec3<f32>]) {
     for (i, &start) in points.iter().enumerate() {
         let end = points[(i + 1) % points.len()];
         lines.push(GizmoLine { start, end, color });

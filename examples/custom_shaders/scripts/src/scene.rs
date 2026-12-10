@@ -12,7 +12,7 @@ const CELL_SPACING_X: f32 = 2.5;
 const CELL_SPACING_Y: f32 = 2.6;
 const LABEL_OFFSET_Y: f32 = 1.02;
 const LABEL_SIZE: f32 = 0.16;
-const LABEL_COLOR: Vec4<f32> = Vec4::new(0.75, 0.82, 0.9, 1.0);
+const LABEL_COLOR: Color = Color::new(0.75, 0.82, 0.9, 1.0);
 const SPHERE_SCALE: f32 = 0.85;
 
 const WAVE_TILT_RADIANS: f64 = -0.95;
@@ -22,8 +22,8 @@ const WAVE_TILE_SIZE: f32 = 0.85;
 const WAVE_TILE_OFFSET: f32 = 0.56;
 
 // material colors are linear
-const PARITY_COLOR: Vec4<f32> = Vec4::new(0.612, 0.047, 0.029, 1.0);
-const CORE_COLOR: Vec4<f32> = Vec4::new(0.029, 0.531, 0.099, 1.0);
+const PARITY_COLOR: Color = Color::new(0.612, 0.047, 0.029, 1.0);
+const CORE_COLOR: Color = Color::new(0.029, 0.531, 0.099, 1.0);
 
 struct TextStyle {
     font: AssetHandle<Font>,
@@ -110,7 +110,7 @@ pub fn setup_scene(mut world: WorldDataMut) {
 
     let dissolve = registered_material(&world, "materials/dissolve.asset");
     let mut core_data = MaterialData::new();
-    core_data.insert("color", MaterialDataValue::Vec4(CORE_COLOR));
+    core_data.insert("color", MaterialDataValue::Color(CORE_COLOR));
     let core = create_material_from_template_key(world.as_ref().resources(), BUILTIN_TEMPLATE_OPAQUE_UNLIT, core_data).unwrap();
     let core = insert_material(&mut world, core);
     let dissolving = spawn_sphere(&mut world, &sphere, &dissolve, cell_center(2, 1), 1.0);
@@ -169,7 +169,7 @@ fn spawn_lights(world: &mut WorldDataMut) {
 fn parity_materials(world: &mut WorldDataMut) -> (AssetHandle<Material>, AssetHandle<Material>) {
     let data = || {
         let mut data = MaterialData::new();
-        data.insert("color", MaterialDataValue::Vec4(PARITY_COLOR));
+        data.insert("color", MaterialDataValue::Color(PARITY_COLOR));
         data.insert("metallic", MaterialDataValue::F32(0.3));
         data.insert("roughness", MaterialDataValue::F32(0.35));
         data
@@ -340,7 +340,7 @@ fn spawn_status_line(world: &mut WorldDataMut) {
                 font,
                 font_size: UiVal::ph(1.0),
                 horizontal_align: HorizontalAlign::Middle,
-                color: srgb_to_linear(Vec4::new(0.9, 0.95, 1.0, 1.0)),
+                color: srgb_to_linear(Color::new(0.9, 0.95, 1.0, 1.0)),
                 ..Default::default()
             },
             StatusText,
@@ -350,15 +350,8 @@ fn spawn_status_line(world: &mut WorldDataMut) {
 
 // UI and text colors are linear; this turns an sRGB color (as a color picker shows it) into linear
 // with the exact sRGB curve.
-fn srgb_to_linear(color: Vec4<f32>) -> Vec4<f32> {
-    let channel = |c: f32| {
-        if c <= 0.04045 {
-            c / 12.92
-        } else {
-            ((c + 0.055) / 1.055).powf(2.4)
-        }
-    };
-    color.xyz().map(channel).xyzn(color.w)
+fn srgb_to_linear(color: Color) -> Color {
+    Color::from_srgb(color.r, color.g, color.b, color.a)
 }
 
 fn registered_material(world: &WorldDataMut, key: &str) -> AssetHandle<Material> {

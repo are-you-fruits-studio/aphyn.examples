@@ -125,8 +125,8 @@ checksum = "330a5ed07fa54e4702c9d6c4174f74427fc0ef6e214bbd677ae50a5099946470"
 
 [[package]]
 name = "aphyn"
-version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.26.0#f7765461cc6effebe1aaa2bbeb55216911b7225c"
+version = "0.28.0"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.28.0#ac7f1ffa8b76c1dcf2cfd88e160f936ccd41a0d6"
 dependencies = [
  "aphyn_animation",
  "aphyn_any",
@@ -141,6 +141,7 @@ dependencies = [
  "aphyn_entry_point",
  "aphyn_ffi",
  "aphyn_file_storage",
+ "aphyn_gamepad",
  "aphyn_math",
  "aphyn_math_macros",
  "aphyn_modules",
@@ -164,8 +165,8 @@ dependencies = [
 
 [[package]]
 name = "aphyn_animation"
-version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.26.0#f7765461cc6effebe1aaa2bbeb55216911b7225c"
+version = "0.28.0"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.28.0#ac7f1ffa8b76c1dcf2cfd88e160f936ccd41a0d6"
 dependencies = [
  "aphyn_any",
  "aphyn_asset_storage",
@@ -182,19 +183,20 @@ dependencies = [
 
 [[package]]
 name = "aphyn_any"
-version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.26.0#f7765461cc6effebe1aaa2bbeb55216911b7225c"
+version = "0.28.0"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.28.0#ac7f1ffa8b76c1dcf2cfd88e160f936ccd41a0d6"
 dependencies = [
  "aphyn_ffi",
 ]
 
 [[package]]
 name = "aphyn_app"
-version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.26.0#f7765461cc6effebe1aaa2bbeb55216911b7225c"
+version = "0.28.0"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.28.0#ac7f1ffa8b76c1dcf2cfd88e160f936ccd41a0d6"
 dependencies = [
  "aphyn_ecs",
  "aphyn_ffi",
+ "aphyn_gamepad",
  "aphyn_reflection",
  "aphyn_reflection_ecs",
  "aphyn_render",
@@ -205,14 +207,13 @@ dependencies = [
  "aphyn_time",
  "aphyn_transform",
  "aphyn_window",
- "gilrs",
  "winit",
 ]
 
 [[package]]
 name = "aphyn_app_launcher"
-version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.26.0#f7765461cc6effebe1aaa2bbeb55216911b7225c"
+version = "0.28.0"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.28.0#ac7f1ffa8b76c1dcf2cfd88e160f936ccd41a0d6"
 dependencies = [
  "aphyn_app",
  "aphyn_ecs",
@@ -223,8 +224,8 @@ dependencies = [
 
 [[package]]
 name = "aphyn_asset_loading"
-version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.26.0#f7765461cc6effebe1aaa2bbeb55216911b7225c"
+version = "0.28.0"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.28.0#ac7f1ffa8b76c1dcf2cfd88e160f936ccd41a0d6"
 dependencies = [
  "aphyn_animation",
  "aphyn_asset_storage",
@@ -232,9 +233,11 @@ dependencies = [
  "aphyn_ecs",
  "aphyn_ffi",
  "aphyn_file_storage",
+ "aphyn_gltf",
  "aphyn_math",
  "aphyn_prefab",
  "aphyn_project_settings",
+ "aphyn_reflection_ecs",
  "aphyn_render",
  "aphyn_render_features",
  "aphyn_serialization",
@@ -251,8 +254,8 @@ dependencies = [
 
 [[package]]
 name = "aphyn_asset_storage"
-version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.26.0#f7765461cc6effebe1aaa2bbeb55216911b7225c"
+version = "0.28.0"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.28.0#ac7f1ffa8b76c1dcf2cfd88e160f936ccd41a0d6"
 dependencies = [
  "aphyn_ecs",
  "aphyn_ffi",
@@ -262,8 +265,8 @@ dependencies = [
 
 [[package]]
 name = "aphyn_audio"
-version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.26.0#f7765461cc6effebe1aaa2bbeb55216911b7225c"
+version = "0.28.0"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.28.0#ac7f1ffa8b76c1dcf2cfd88e160f936ccd41a0d6"
 dependencies = [
  "aphyn_asset_storage",
  "aphyn_ecs",
@@ -277,8 +280,8 @@ dependencies = [
 
 [[package]]
 name = "aphyn_collision"
-version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.26.0#f7765461cc6effebe1aaa2bbeb55216911b7225c"
+version = "0.28.0"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.28.0#ac7f1ffa8b76c1dcf2cfd88e160f936ccd41a0d6"
 dependencies = [
  "aphyn_ecs",
  "aphyn_ffi",
@@ -291,13 +294,13 @@ dependencies = [
 
 [[package]]
 name = "aphyn_control_flow_macros"
-version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.26.0#f7765461cc6effebe1aaa2bbeb55216911b7225c"
+version = "0.28.0"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.28.0#ac7f1ffa8b76c1dcf2cfd88e160f936ccd41a0d6"
 
 [[package]]
 name = "aphyn_ecs"
-version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.26.0#f7765461cc6effebe1aaa2bbeb55216911b7225c"
+version = "0.28.0"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.28.0#ac7f1ffa8b76c1dcf2cfd88e160f936ccd41a0d6"
 dependencies = [
  "aphyn_any",
  "aphyn_ecs_macros",
@@ -312,18 +315,18 @@ dependencies = [
 
 [[package]]
 name = "aphyn_ecs_macros"
-version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.26.0#f7765461cc6effebe1aaa2bbeb55216911b7225c"
+version = "0.28.0"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.28.0#ac7f1ffa8b76c1dcf2cfd88e160f936ccd41a0d6"
 
 [[package]]
 name = "aphyn_entry_point"
-version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.26.0#f7765461cc6effebe1aaa2bbeb55216911b7225c"
+version = "0.28.0"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.28.0#ac7f1ffa8b76c1dcf2cfd88e160f936ccd41a0d6"
 
 [[package]]
 name = "aphyn_ffi"
-version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.26.0#f7765461cc6effebe1aaa2bbeb55216911b7225c"
+version = "0.28.0"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.28.0#ac7f1ffa8b76c1dcf2cfd88e160f936ccd41a0d6"
 dependencies = [
  "hashbrown 0.17.1",
  "serde",
@@ -331,13 +334,33 @@ dependencies = [
 
 [[package]]
 name = "aphyn_file_storage"
-version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.26.0#f7765461cc6effebe1aaa2bbeb55216911b7225c"
+version = "0.28.0"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.28.0#ac7f1ffa8b76c1dcf2cfd88e160f936ccd41a0d6"
+
+[[package]]
+name = "aphyn_gamepad"
+version = "0.28.0"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.28.0#ac7f1ffa8b76c1dcf2cfd88e160f936ccd41a0d6"
+dependencies = [
+ "aphyn_ffi",
+ "gilrs",
+ "hidapi",
+ "windows",
+]
+
+[[package]]
+name = "aphyn_gltf"
+version = "0.28.0"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.28.0#ac7f1ffa8b76c1dcf2cfd88e160f936ccd41a0d6"
+dependencies = [
+ "aphyn_math",
+ "gltf",
+]
 
 [[package]]
 name = "aphyn_math"
-version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.26.0#f7765461cc6effebe1aaa2bbeb55216911b7225c"
+version = "0.28.0"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.28.0#ac7f1ffa8b76c1dcf2cfd88e160f936ccd41a0d6"
 dependencies = [
  "aphyn_swizzling",
  "aphyn_utils",
@@ -346,16 +369,16 @@ dependencies = [
 
 [[package]]
 name = "aphyn_math_macros"
-version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.26.0#f7765461cc6effebe1aaa2bbeb55216911b7225c"
+version = "0.28.0"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.28.0#ac7f1ffa8b76c1dcf2cfd88e160f936ccd41a0d6"
 dependencies = [
  "aphyn_math",
 ]
 
 [[package]]
 name = "aphyn_modules"
-version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.26.0#f7765461cc6effebe1aaa2bbeb55216911b7225c"
+version = "0.28.0"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.28.0#ac7f1ffa8b76c1dcf2cfd88e160f936ccd41a0d6"
 dependencies = [
  "aphyn_animation",
  "aphyn_any",
@@ -382,16 +405,16 @@ dependencies = [
 
 [[package]]
 name = "aphyn_noise"
-version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.26.0#f7765461cc6effebe1aaa2bbeb55216911b7225c"
+version = "0.28.0"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.28.0#ac7f1ffa8b76c1dcf2cfd88e160f936ccd41a0d6"
 dependencies = [
  "aphyn_math",
 ]
 
 [[package]]
 name = "aphyn_physics"
-version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.26.0#f7765461cc6effebe1aaa2bbeb55216911b7225c"
+version = "0.28.0"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.28.0#ac7f1ffa8b76c1dcf2cfd88e160f936ccd41a0d6"
 dependencies = [
  "aphyn_collision",
  "aphyn_ecs",
@@ -406,8 +429,8 @@ dependencies = [
 
 [[package]]
 name = "aphyn_prefab"
-version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.26.0#f7765461cc6effebe1aaa2bbeb55216911b7225c"
+version = "0.28.0"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.28.0#ac7f1ffa8b76c1dcf2cfd88e160f936ccd41a0d6"
 dependencies = [
  "aphyn_asset_storage",
  "aphyn_audio",
@@ -422,16 +445,16 @@ dependencies = [
 
 [[package]]
 name = "aphyn_profiling"
-version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.26.0#f7765461cc6effebe1aaa2bbeb55216911b7225c"
+version = "0.28.0"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.28.0#ac7f1ffa8b76c1dcf2cfd88e160f936ccd41a0d6"
 dependencies = [
  "aphyn_ffi",
 ]
 
 [[package]]
 name = "aphyn_project_settings"
-version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.26.0#f7765461cc6effebe1aaa2bbeb55216911b7225c"
+version = "0.28.0"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.28.0#ac7f1ffa8b76c1dcf2cfd88e160f936ccd41a0d6"
 dependencies = [
  "aphyn_ecs",
  "aphyn_ffi",
@@ -442,8 +465,8 @@ dependencies = [
 
 [[package]]
 name = "aphyn_reflection"
-version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.26.0#f7765461cc6effebe1aaa2bbeb55216911b7225c"
+version = "0.28.0"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.28.0#ac7f1ffa8b76c1dcf2cfd88e160f936ccd41a0d6"
 dependencies = [
  "aphyn_any",
  "aphyn_ffi",
@@ -453,8 +476,8 @@ dependencies = [
 
 [[package]]
 name = "aphyn_reflection_ecs"
-version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.26.0#f7765461cc6effebe1aaa2bbeb55216911b7225c"
+version = "0.28.0"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.28.0#ac7f1ffa8b76c1dcf2cfd88e160f936ccd41a0d6"
 dependencies = [
  "aphyn_ecs",
  "aphyn_reflection",
@@ -462,8 +485,8 @@ dependencies = [
 
 [[package]]
 name = "aphyn_reflection_macros"
-version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.26.0#f7765461cc6effebe1aaa2bbeb55216911b7225c"
+version = "0.28.0"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.28.0#ac7f1ffa8b76c1dcf2cfd88e160f936ccd41a0d6"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -472,8 +495,8 @@ dependencies = [
 
 [[package]]
 name = "aphyn_render"
-version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.26.0#f7765461cc6effebe1aaa2bbeb55216911b7225c"
+version = "0.28.0"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.28.0#ac7f1ffa8b76c1dcf2cfd88e160f936ccd41a0d6"
 dependencies = [
  "aphyn_asset_storage",
  "aphyn_ecs",
@@ -488,8 +511,8 @@ dependencies = [
 
 [[package]]
 name = "aphyn_render_core"
-version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.26.0#f7765461cc6effebe1aaa2bbeb55216911b7225c"
+version = "0.28.0"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.28.0#ac7f1ffa8b76c1dcf2cfd88e160f936ccd41a0d6"
 dependencies = [
  "aphyn_ffi",
  "aphyn_reflection",
@@ -502,8 +525,8 @@ dependencies = [
 
 [[package]]
 name = "aphyn_render_features"
-version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.26.0#f7765461cc6effebe1aaa2bbeb55216911b7225c"
+version = "0.28.0"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.28.0#ac7f1ffa8b76c1dcf2cfd88e160f936ccd41a0d6"
 dependencies = [
  "aphyn_asset_storage",
  "aphyn_ecs",
@@ -520,8 +543,8 @@ dependencies = [
 
 [[package]]
 name = "aphyn_serialization"
-version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.26.0#f7765461cc6effebe1aaa2bbeb55216911b7225c"
+version = "0.28.0"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.28.0#ac7f1ffa8b76c1dcf2cfd88e160f936ccd41a0d6"
 dependencies = [
  "aphyn_any",
  "aphyn_ffi",
@@ -533,8 +556,8 @@ dependencies = [
 
 [[package]]
 name = "aphyn_serialization_ecs"
-version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.26.0#f7765461cc6effebe1aaa2bbeb55216911b7225c"
+version = "0.28.0"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.28.0#ac7f1ffa8b76c1dcf2cfd88e160f936ccd41a0d6"
 dependencies = [
  "aphyn_ecs",
  "aphyn_serialization",
@@ -542,8 +565,8 @@ dependencies = [
 
 [[package]]
 name = "aphyn_serialization_macros"
-version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.26.0#f7765461cc6effebe1aaa2bbeb55216911b7225c"
+version = "0.28.0"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.28.0#ac7f1ffa8b76c1dcf2cfd88e160f936ccd41a0d6"
 dependencies = [
  "quote",
  "syn 2.0.119",
@@ -551,13 +574,13 @@ dependencies = [
 
 [[package]]
 name = "aphyn_swizzling"
-version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.26.0#f7765461cc6effebe1aaa2bbeb55216911b7225c"
+version = "0.28.0"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.28.0#ac7f1ffa8b76c1dcf2cfd88e160f936ccd41a0d6"
 
 [[package]]
 name = "aphyn_time"
-version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.26.0#f7765461cc6effebe1aaa2bbeb55216911b7225c"
+version = "0.28.0"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.28.0#ac7f1ffa8b76c1dcf2cfd88e160f936ccd41a0d6"
 dependencies = [
  "aphyn_ecs",
  "aphyn_ffi",
@@ -565,8 +588,8 @@ dependencies = [
 
 [[package]]
 name = "aphyn_transform"
-version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.26.0#f7765461cc6effebe1aaa2bbeb55216911b7225c"
+version = "0.28.0"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.28.0#ac7f1ffa8b76c1dcf2cfd88e160f936ccd41a0d6"
 dependencies = [
  "aphyn_ecs",
  "aphyn_ffi",
@@ -581,8 +604,8 @@ dependencies = [
 
 [[package]]
 name = "aphyn_ui"
-version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.26.0#f7765461cc6effebe1aaa2bbeb55216911b7225c"
+version = "0.28.0"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.28.0#ac7f1ffa8b76c1dcf2cfd88e160f936ccd41a0d6"
 dependencies = [
  "ab_glyph",
  "aphyn_asset_storage",
@@ -600,8 +623,8 @@ dependencies = [
 
 [[package]]
 name = "aphyn_utils"
-version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.26.0#f7765461cc6effebe1aaa2bbeb55216911b7225c"
+version = "0.28.0"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.28.0#ac7f1ffa8b76c1dcf2cfd88e160f936ccd41a0d6"
 dependencies = [
  "aphyn_ffi",
  "aphyn_profiling",
@@ -609,13 +632,13 @@ dependencies = [
 
 [[package]]
 name = "aphyn_wavefront"
-version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.26.0#f7765461cc6effebe1aaa2bbeb55216911b7225c"
+version = "0.28.0"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.28.0#ac7f1ffa8b76c1dcf2cfd88e160f936ccd41a0d6"
 
 [[package]]
 name = "aphyn_window"
-version = "0.26.0"
-source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.26.0#f7765461cc6effebe1aaa2bbeb55216911b7225c"
+version = "0.28.0"
+source = "git+https://github.com/are-you-fruits-studio/aphyn?tag=v0.28.0#ac7f1ffa8b76c1dcf2cfd88e160f936ccd41a0d6"
 dependencies = [
  "aphyn_ecs",
  "aphyn_ffi",
@@ -827,6 +850,12 @@ dependencies = [
  "quote",
  "syn 3.0.10",
 ]
+
+[[package]]
+name = "byteorder"
+version = "1.5.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "34fb07aac3b9f547c7af8dc897dfe73c10847b6c71130c364bdd7891d979c816"
 
 [[package]]
 name = "byteorder-lite"
@@ -1355,7 +1384,7 @@ dependencies = [
  "libc",
  "libudev-sys",
  "log",
- "nix",
+ "nix 0.31.3",
  "objc2-core-foundation",
  "objc2-io-kit",
  "uuid",
@@ -1386,6 +1415,42 @@ dependencies = [
  "slotmap",
  "wasm-bindgen",
  "web-sys",
+]
+
+[[package]]
+name = "gltf"
+version = "1.4.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e3ce1918195723ce6ac74e80542c5a96a40c2b26162c1957a5cd70799b8cacf7"
+dependencies = [
+ "byteorder",
+ "gltf-json",
+ "lazy_static",
+ "serde_json",
+]
+
+[[package]]
+name = "gltf-derive"
+version = "1.4.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "14070e711538afba5d6c807edb74bcb84e5dbb9211a3bf5dea0dfab5b24f4c51"
+dependencies = [
+ "inflections",
+ "proc-macro2",
+ "quote",
+ "syn 2.0.119",
+]
+
+[[package]]
+name = "gltf-json"
+version = "1.4.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e6176f9d60a7eab0a877e8e96548605dedbde9190a7ae1e80bbcc1c9af03ab14"
+dependencies = [
+ "gltf-derive",
+ "serde",
+ "serde_derive",
+ "serde_json",
 ]
 
 [[package]]
@@ -1447,9 +1512,30 @@ dependencies = [
 
 [[package]]
 name = "hermit-abi"
+version = "0.3.9"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d231dfb89cfffdbc30e7fc41579ed6066ad03abda9e567ccafae602b97ec5024"
+
+[[package]]
+name = "hermit-abi"
 version = "0.5.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e17592d60ebacc7d5e169f4663c5f84f9161cc90328abcfe8456f41e4dfcb284"
+
+[[package]]
+name = "hidapi"
+version = "2.6.7"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "818c0e1d27887aaf76fe737042e27a66b796a7b099e6d2e1a72d106c2dff3fa6"
+dependencies = [
+ "cc",
+ "cfg-if",
+ "libc",
+ "nix 0.30.1",
+ "pkg-config",
+ "udev",
+ "windows-sys 0.61.2",
+]
 
 [[package]]
 name = "hound"
@@ -1508,6 +1594,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "inflections"
+version = "1.1.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a257582fdcde896fd96463bf2d40eefea0580021c0712a0e2b028b60b47a837a"
+
+[[package]]
 name = "inotify"
 version = "0.11.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1536,6 +1628,17 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn 2.0.119",
+]
+
+[[package]]
+name = "io-lifetimes"
+version = "1.0.11"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "eae7b9aee968036d54dce06cebaefd919e4472e753296daccd6d344e3e2df0c2"
+dependencies = [
+ "hermit-abi 0.3.9",
+ "libc",
+ "windows-sys 0.48.0",
 ]
 
 [[package]]
@@ -1664,6 +1767,12 @@ name = "khronos_api"
 version = "3.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e2db585e1d738fc771bf08a151420d3ed193d9d895a36df7f6f8a9456b911ddc"
+
+[[package]]
+name = "lazy_static"
+version = "1.5.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "20870f649af7073d53e38067b2a84312175d56ea15217e1b15bc83506ec50afb"
 
 [[package]]
 name = "lebe"
@@ -1936,6 +2045,18 @@ name = "new_debug_unreachable"
 version = "1.0.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "650eef8c711430f1a879fdd01d4745a7deea475becfb90269c06775983bbf086"
+
+[[package]]
+name = "nix"
+version = "0.30.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "74523f3a35e05aba87a1d978330aef40f67b0304ac79c1c00b294c9830543db6"
+dependencies = [
+ "bitflags 2.13.2",
+ "cfg-if",
+ "cfg_aliases",
+ "libc",
+]
 
 [[package]]
 name = "nix"
@@ -2526,7 +2647,7 @@ checksum = "5d0e4f59085d47d8241c88ead0f274e8a0cb551f3625263c05eb8dd897c34218"
 dependencies = [
  "cfg-if",
  "concurrent-queue",
- "hermit-abi",
+ "hermit-abi 0.5.3",
  "pin-project-lite",
  "rustix 1.1.6",
  "windows-sys 0.61.2",
@@ -3264,6 +3385,18 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d2df906b07856748fa3f6e0ad0cbaa047052d4a7dd609e231c4f72cee8c36f31"
 
 [[package]]
+name = "udev"
+version = "0.9.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "af4e37e9ea4401fc841ff54b9ddfc9be1079b1e89434c1a6a865dd68980f7e9f"
+dependencies = [
+ "io-lifetimes",
+ "libc",
+ "libudev-sys",
+ "pkg-config",
+]
+
+[[package]]
 name = "unicode-ident"
 version = "1.0.27"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3817,6 +3950,15 @@ dependencies = [
 
 [[package]]
 name = "windows-sys"
+version = "0.48.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "677d2418bec65e3338edb076e806bc1ec15693c5d0104683f2efe857f61056a9"
+dependencies = [
+ "windows-targets 0.48.5",
+]
+
+[[package]]
+name = "windows-sys"
 version = "0.52.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "282be5f36a8ce781fad8c8ae18fa3f9beff57ec1b52cb3de0789201425d9a33d"
@@ -3859,6 +4001,21 @@ dependencies = [
 
 [[package]]
 name = "windows-targets"
+version = "0.48.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9a2fa6e2155d7247be68c096456083145c183cbbbc2764150dda45a87197940c"
+dependencies = [
+ "windows_aarch64_gnullvm 0.48.5",
+ "windows_aarch64_msvc 0.48.5",
+ "windows_i686_gnu 0.48.5",
+ "windows_i686_msvc 0.48.5",
+ "windows_x86_64_gnu 0.48.5",
+ "windows_x86_64_gnullvm 0.48.5",
+ "windows_x86_64_msvc 0.48.5",
+]
+
+[[package]]
+name = "windows-targets"
 version = "0.52.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9b724f72796e036ab90c1021d4780d4d3d648aca59e491e6b98e725b84e99973"
@@ -3890,6 +4047,12 @@ checksum = "597a5118570b68bc08d8d59125332c54f1ba9d9adeedeef5b99b02ba2b0698f8"
 
 [[package]]
 name = "windows_aarch64_gnullvm"
+version = "0.48.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2b38e32f0abccf9987a4e3079dfb67dcd799fb61361e53e2882c3cbaf0d905d8"
+
+[[package]]
+name = "windows_aarch64_gnullvm"
 version = "0.52.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "32a4622180e7a0ec044bb555404c800bc9fd9ec262ec147edd5989ccd0c02cd3"
@@ -3902,6 +4065,12 @@ checksum = "e08e8864a60f06ef0d0ff4ba04124db8b0fb3be5776a5cd47641e942e58c4d43"
 
 [[package]]
 name = "windows_aarch64_msvc"
+version = "0.48.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "dc35310971f3b2dbbf3f0690a219f40e2d9afcf64f9ab7cc1be722937c26b4bc"
+
+[[package]]
+name = "windows_aarch64_msvc"
 version = "0.52.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "09ec2a7bb152e2252b53fa7803150007879548bc709c039df7627cabbd05d469"
@@ -3911,6 +4080,12 @@ name = "windows_i686_gnu"
 version = "0.42.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c61d927d8da41da96a81f029489353e68739737d3beca43145c8afec9a31a84f"
+
+[[package]]
+name = "windows_i686_gnu"
+version = "0.48.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a75915e7def60c94dcef72200b9a8e58e5091744960da64ec734a6c6e9b3743e"
 
 [[package]]
 name = "windows_i686_gnu"
@@ -3932,6 +4107,12 @@ checksum = "44d840b6ec649f480a41c8d80f9c65108b92d89345dd94027bfe06ac444d1060"
 
 [[package]]
 name = "windows_i686_msvc"
+version = "0.48.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8f55c233f70c4b27f66c523580f78f1004e8b5a8b659e05a4eb49d4166cca406"
+
+[[package]]
+name = "windows_i686_msvc"
 version = "0.52.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "240948bc05c5e7c6dabba28bf89d89ffce3e303022809e73deaefe4f6ec56c66"
@@ -3941,6 +4122,12 @@ name = "windows_x86_64_gnu"
 version = "0.42.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8de912b8b8feb55c064867cf047dda097f92d51efad5b491dfb98f6bbb70cb36"
+
+[[package]]
+name = "windows_x86_64_gnu"
+version = "0.48.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "53d40abd2583d23e4718fddf1ebec84dbff8381c07cae67ff7768bbf19c6718e"
 
 [[package]]
 name = "windows_x86_64_gnu"
@@ -3956,6 +4143,12 @@ checksum = "26d41b46a36d453748aedef1486d5c7a85db22e56aff34643984ea85514e94a3"
 
 [[package]]
 name = "windows_x86_64_gnullvm"
+version = "0.48.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0b7b52767868a23d5bab768e390dc5f5c55825b6d30b86c844ff2dc7414044cc"
+
+[[package]]
+name = "windows_x86_64_gnullvm"
 version = "0.52.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "24d5b23dc417412679681396f2b49f3de8c1473deb516bd34410872eff51ed0d"
@@ -3965,6 +4158,12 @@ name = "windows_x86_64_msvc"
 version = "0.42.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9aec5da331524158c6d1a4ac0ab1541149c0b9505fde06423b02f5ef0106b9f0"
+
+[[package]]
+name = "windows_x86_64_msvc"
+version = "0.48.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ed94fce61571a4006852b7389a063ab983c02eb1bb37b47f8272ce92d06d9538"
 
 [[package]]
 name = "windows_x86_64_msvc"

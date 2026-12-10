@@ -157,7 +157,7 @@ fn spawn_ui(mut world: WorldDataMut) {
     ec.set_components(
         grey_box,
         (ImageComponent {
-            color: srgb_to_linear(Vec4::splat(0.6)),
+            color: srgb_to_linear(Color::splat(0.6)),
             ..Default::default()
         },),
     );
@@ -182,7 +182,7 @@ fn spawn_ui(mut world: WorldDataMut) {
             // UI space is y-down
             is_y_inverted: true,
             horizontal_spacing: UiVal::px(0.0),
-            color: Vec4::new(1.0, 0.0, 1.0, 1.0),
+            color: Color::new(1.0, 0.0, 1.0, 1.0),
         },),
     );
     set_parent(ec.as_mut(), label, grey_box);
@@ -202,7 +202,7 @@ fn spawn_ui(mut world: WorldDataMut) {
         column,
         (
             ImageComponent {
-                color: Vec4::splat(1.0),
+                color: Color::WHITE,
                 ..Default::default()
             },
             RectChildAlignComponent {
@@ -214,9 +214,9 @@ fn spawn_ui(mut world: WorldDataMut) {
         ),
     );
     let squares = [
-        (50.0, Vec4::new(1.0, 0.0, 0.0, 1.0)),
-        (40.0, Vec4::new(0.0, 1.0, 0.0, 1.0)),
-        (70.0, Vec4::new(0.0, 0.0, 1.0, 1.0)),
+        (50.0, Color::new(1.0, 0.0, 0.0, 1.0)),
+        (40.0, Color::new(0.0, 1.0, 0.0, 1.0)),
+        (70.0, Color::new(0.0, 0.0, 1.0, 1.0)),
     ]
     .map(|(size, color)| {
         let square = spawn_rect(
@@ -255,7 +255,7 @@ fn spawn_ui(mut world: WorldDataMut) {
         cursor,
         (
             ImageComponent {
-                color: Vec4::splat(1.0),
+                color: Color::WHITE,
                 ..Default::default()
             },
             Cursor::default(),
@@ -289,15 +289,8 @@ fn link(ec: &mut EntitiesHolderMut, parent: EntityId, children: &[EntityId]) {
 
 // UI colors are linear; this turns an sRGB color (as a color picker shows it) into linear with
 // the exact sRGB curve. 0 and 1 are the same in both.
-fn srgb_to_linear(color: Vec4<f32>) -> Vec4<f32> {
-    let channel = |c: f32| {
-        if c <= 0.04045 {
-            c / 12.92
-        } else {
-            ((c + 0.055) / 1.055).powf(2.4)
-        }
-    };
-    color.xyz().map(channel).xyzn(color.w)
+fn srgb_to_linear(color: Color) -> Color {
+    Color::from_srgb(color.r, color.g, color.b, color.a)
 }
 
 fn follow_cursor(
