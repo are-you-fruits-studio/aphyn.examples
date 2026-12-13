@@ -36,9 +36,9 @@ impl Materials {
     pub fn create(world: &mut WorldDataMut) -> Self {
         let voxels = KINDS
             .iter()
-            .map(|(_, c)| SHADES.map(|s| lit(world, Vec4::new(c[0] * s, c[1] * s, c[2] * s, 1.0))))
+            .map(|(_, c)| SHADES.map(|s| lit(world, Color::rgb(c[0] * s, c[1] * s, c[2] * s))))
             .collect();
-        let ground = lit(world, Vec4::new(0.30, 0.50, 0.24, 1.0));
+        let ground = lit(world, Color::rgb(0.30, 0.50, 0.24));
 
         let atlas = world
             .resources()
@@ -63,9 +63,9 @@ impl Materials {
     }
 }
 
-fn lit(world: &mut WorldDataMut, color: Vec4<f32>) -> AssetHandle<Material> {
+fn lit(world: &mut WorldDataMut, color: Color) -> AssetHandle<Material> {
     let mut data = MaterialData::new();
-    data.insert("color", MaterialDataValue::Vec4(color));
+    data.insert("color", MaterialDataValue::Color(color));
     data.insert("metallic", MaterialDataValue::F32(0.0));
     data.insert("roughness", MaterialDataValue::F32(0.85));
     insert(world, BUILTIN_TEMPLATE_OPAQUE_LIT, data)

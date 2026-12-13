@@ -108,7 +108,7 @@ fn draw_gizmos(mut gizmos: ResMut<GizmosResource>) {
     // clip space: -1..1 on both axes, whatever the window size
     draw_loop(
         gizmos.space(RenderSpace::Clip),
-        Vec4::new(1.0, 0.0, 0.0, 1.0),
+        Color::new(1.0, 0.0, 0.0, 1.0),
         &[
             Vec3::new(-0.5, -0.5, 0.0),
             Vec3::new(-0.5, 0.5, 0.0),
@@ -120,7 +120,7 @@ fn draw_gizmos(mut gizmos: ResMut<GizmosResource>) {
     // window space: pixels from the top-left corner
     draw_loop(
         gizmos.space(RenderSpace::Window),
-        Vec4::new(0.0, 1.0, 0.0, 1.0),
+        Color::new(0.0, 1.0, 0.0, 1.0),
         &[
             Vec3::new(1.0, 1.0, 0.0),
             Vec3::new(1.0, 100.0, 0.0),
@@ -131,7 +131,7 @@ fn draw_gizmos(mut gizmos: ResMut<GizmosResource>) {
 
     // world space: a unit cube seen through the camera
     let lines = gizmos.space(RenderSpace::World);
-    let color = Vec4::new(0.0, 0.0, 1.0, 1.0);
+    let color = Color::new(0.0, 0.0, 1.0, 1.0);
     let square = |z| {
         [
             Vec3::new(0.0, 0.0, z),
@@ -150,7 +150,7 @@ fn draw_gizmos(mut gizmos: ResMut<GizmosResource>) {
 }
 
 // Closed polyline: each point is joined to the next and the last to the first.
-fn draw_loop(lines: &mut FfiVec<GizmoLine>, color: Vec4<f32>, points: &[Vec3<f32>]) {
+fn draw_loop(lines: &mut FfiVec<GizmoLine>, color: Color, points: &[Vec3<f32>]) {
     for (i, &start) in points.iter().enumerate() {
         let end = points[(i + 1) % points.len()];
         lines.push(GizmoLine { start, end, color });
