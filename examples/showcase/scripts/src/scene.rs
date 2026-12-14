@@ -76,7 +76,7 @@ pub fn setup_scene(mut world: WorldDataMut) {
         .unwrap()
         .insert(normal_map);
 
-    let background_color = pre_tonemap(srgb(NIGHT_900)).xyzn(1.0);
+    let background_color = rgba(pre_tonemap(srgb(NIGHT_900)), 1.0);
 
     let material = |template: &str, values: Vec<(&str, MaterialDataValue)>| {
         let mut data = MaterialData::new();
@@ -85,16 +85,16 @@ pub fn setup_scene(mut world: WorldDataMut) {
         }
         create_material_from_template_key(res.as_ref(), template, data).unwrap()
     };
-    let vec4 = MaterialDataValue::Vec4;
+    let color = MaterialDataValue::Color;
     let f32 = MaterialDataValue::F32;
 
     let materials = [
-        material(BUILTIN_TEMPLATE_OPAQUE_UNLIT, vec![("color", vec4(background_color))]),
+        material(BUILTIN_TEMPLATE_OPAQUE_UNLIT, vec![("color", color(background_color))]),
         material(
             BUILTIN_TEMPLATE_OPAQUE_LIT,
             vec![
-                ("color", vec4(srgb(NIGHT_800).xyzn(1.0))),
-                ("emission_color", vec4(background_color)),
+                ("color", color(rgba(srgb(NIGHT_800), 1.0))),
+                ("emission_color", color(background_color)),
                 ("metallic", f32(0.1)),
                 ("roughness", f32(0.5)),
                 ("normal_tex", MaterialDataValue::Texture(normal_map)),
@@ -103,24 +103,24 @@ pub fn setup_scene(mut world: WorldDataMut) {
         material(
             BUILTIN_TEMPLATE_OPAQUE_LIT,
             vec![
-                ("color", vec4(srgb(BILBERRY_600).xyzn(1.0))),
-                ("emission_color", vec4(srgb(BILBERRY_500).xyzn(0.15))),
+                ("color", color(rgba(srgb(BILBERRY_600), 1.0))),
+                ("emission_color", color(rgba(srgb(BILBERRY_500), 0.15))),
                 ("roughness", f32(0.3)),
             ],
         ),
         material(
             BUILTIN_TEMPLATE_OPAQUE_LIT,
             vec![
-                ("color", vec4(srgb(BILBERRY_500).xyzn(1.0))),
-                ("emission_color", vec4(srgb(BILBERRY_400).xyzn(0.35))),
+                ("color", color(rgba(srgb(BILBERRY_500), 1.0))),
+                ("emission_color", color(rgba(srgb(BILBERRY_400), 0.35))),
                 ("roughness", f32(0.5)),
             ],
         ),
         material(
             BUILTIN_TEMPLATE_OPAQUE_LIT,
             vec![
-                ("color", vec4(srgb(BILBERRY_200).xyzn(1.0))),
-                ("emission_color", vec4(srgb(BILBERRY_300).xyzn(3.5))),
+                ("color", color(rgba(srgb(BILBERRY_200), 1.0))),
+                ("emission_color", color(rgba(srgb(BILBERRY_300), 3.5))),
                 ("roughness", f32(0.5)),
             ],
         ),
@@ -288,7 +288,7 @@ pub fn setup_scene(mut world: WorldDataMut) {
                 horizontal_align: HorizontalAlign::Left,
                 vertical_align: VerticalAlign::Top,
                 horizontal_spacing: UiVal::px(size * 0.12),
-                color: pre_tonemap(srgb(color)).xyzn(1.0),
+                color: rgba(pre_tonemap(srgb(color)), 1.0),
                 ..Default::default()
             },
         )
@@ -332,7 +332,7 @@ pub fn draw_gizmos(mut gizmos: ResMut<GizmosResource>) {
         lines.push(GizmoLine {
             start: axis * 0.9,
             end: axis * 2.6,
-            color: srgb(color).xyzn(1.0),
+            color: rgba(srgb(color), 1.0),
         });
     }
 
@@ -344,7 +344,7 @@ pub fn draw_gizmos(mut gizmos: ResMut<GizmosResource>) {
             [min.z, max.z][(i >> 2) & 1],
         )
     };
-    let color = srgb(NIGHT_700).xyzn(1.0);
+    let color = rgba(srgb(NIGHT_700), 1.0);
 
     for i in 0..8 {
         for bit in [1, 2, 4] {
@@ -369,6 +369,10 @@ fn srgb(hex: u32) -> Vec3<f32> {
         }
     };
     Vec3::new(channel(16), channel(8), channel(0))
+}
+
+fn rgba(rgb: Vec3<f32>, a: f32) -> Color {
+    Color::new(rgb.x, rgb.y, rgb.z, a)
 }
 
 // Undoes exposure and the ACES fit, so a flat surface lands on the given linear color on screen.

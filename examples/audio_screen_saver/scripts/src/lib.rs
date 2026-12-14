@@ -17,8 +17,8 @@ use aphyn::*;
 
 const CLIP_KEY: &str = "ambient_loop.asset";
 
-const INTERLEAVED_COLOR: Vec4<f32> = Vec4::new(0.5, 0.0, 0.5, 1.0);
-const AVERAGE_COLOR: Vec4<f32> = Vec4::new(1.0, 0.5, 1.0, 1.0);
+const INTERLEAVED_COLOR: Color = Color::new(0.5, 0.0, 0.5, 1.0);
+const AVERAGE_COLOR: Color = Color::new(1.0, 0.5, 1.0, 1.0);
 
 aphyn_entry_point!(init_app);
 
@@ -132,7 +132,7 @@ fn draw_waveform(audio: Res<AudioStateResource>, mut gizmos: ResMut<GizmosResour
 
 // Spreads the values evenly from the left edge of the window (x = -1) to the right edge (x = 1),
 // with each value as the height in clip space.
-fn draw_polyline(lines: &mut FfiVec<GizmoLine>, color: Vec4<f32>, depth: f32, values: impl ExactSizeIterator<Item = f32>) {
+fn draw_polyline(lines: &mut FfiVec<GizmoLine>, color: Color, depth: f32, values: impl ExactSizeIterator<Item = f32>) {
     let step = 2.0 / (values.len().max(2) - 1) as f32;
     let points = values
         .enumerate()

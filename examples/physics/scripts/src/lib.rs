@@ -315,10 +315,10 @@ fn draw_colliders(
 
     for (collider, transform, rigidbody, child) in colliders.iter() {
         let color = match (rigidbody, child) {
-            (Some(rb), _) if rb.body_type == RigidbodyType::Kinematic => Vec4::new(0.3, 0.5, 1.0, 1.0),
-            (Some(_), _) | (None, Some(_)) => Vec4::new(0.3, 1.0, 0.3, 1.0),
-            (None, None) if collider.layer == LAYER_GLASS => Vec4::new(0.6, 0.9, 1.0, 1.0),
-            (None, None) => Vec4::new(0.5, 0.5, 0.5, 1.0),
+            (Some(rb), _) if rb.body_type == RigidbodyType::Kinematic => Color::new(0.3, 0.5, 1.0, 1.0),
+            (Some(_), _) | (None, Some(_)) => Color::new(0.3, 1.0, 0.3, 1.0),
+            (None, None) if collider.layer == LAYER_GLASS => Color::new(0.6, 0.9, 1.0, 1.0),
+            (None, None) => Color::new(0.5, 0.5, 0.5, 1.0),
         };
         let matrix = transform.scale_rotation.into_4x3_with_offset(transform.position);
 
@@ -332,7 +332,7 @@ fn draw_colliders(
         }
     }
 
-    let red = Vec4::new(1.0, 0.2, 0.2, 1.0);
+    let red = Color::new(1.0, 0.2, 0.2, 1.0);
     if let Some((point, normal)) = drag.hover {
         lines.push(GizmoLine {
             start: point,
@@ -342,7 +342,7 @@ fn draw_colliders(
         draw_shape(lines, red, sphere(point, 0.1).into());
     }
     if let Some((grab, target)) = drag.rope {
-        let yellow = Vec4::new(1.0, 0.9, 0.2, 1.0);
+        let yellow = Color::new(1.0, 0.9, 0.2, 1.0);
         lines.push(GizmoLine {
             start: grab,
             end: target,
@@ -352,7 +352,7 @@ fn draw_colliders(
     }
 }
 
-fn draw_shape(lines: &mut FfiVec<GizmoLine>, color: Vec4<f32>, shape: CollisionShape) {
+fn draw_shape(lines: &mut FfiVec<GizmoLine>, color: Color, shape: CollisionShape) {
     let mut line = |start: Vec3<f32>, end: Vec3<f32>| lines.push(GizmoLine { start, end, color });
 
     match shape {

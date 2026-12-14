@@ -145,7 +145,7 @@ impl CaptureFeature {
                     size[0], size[1], WINDOW_SIZE[0], WINDOW_SIZE[1]
                 );
             }
-            self.texture = Some(core.create_texture(Some("showcase capture"), size, CAPTURE_FORMAT, 1));
+            self.texture = Some(core.create_texture(Some("showcase capture"), size, GpuTextureDimension::D2, CAPTURE_FORMAT, 1));
         }
 
         let texture = self.texture.as_ref().unwrap();
@@ -157,6 +157,7 @@ impl CaptureFeature {
                 target: Some(GpuRenderPassTarget {
                     view: texture,
                     mip_level: 0,
+                    layer: 0,
                     ops: GpuPassOps::Clear([0.0, 0.0, 0.0, 1.0]),
                 }),
                 depth: None,
@@ -165,6 +166,7 @@ impl CaptureFeature {
                     GpuBinding::Texture {
                         texture: target,
                         mip_level: None,
+                        layer: None,
                     },
                 )]],
                 vertex_buffers: &[],
@@ -175,7 +177,7 @@ impl CaptureFeature {
             0..1,
         );
 
-        let Some(rgba) = core.read_texture(texture, 0) else {
+        let Some(rgba) = core.read_texture(texture, 0, 0) else {
             eprintln!("failed to read back frame {frame}");
             return;
         };

@@ -122,7 +122,7 @@ fn spawn_text(mut world: WorldDataMut) {
                 vertical_align: VerticalAlign::Middle,
                 is_y_inverted: false,
                 horizontal_spacing: UiVal::px(0.2),
-                color: Vec4::splat(1.0),
+                color: Color::WHITE,
             },
         ),
     );
